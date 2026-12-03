@@ -6,6 +6,7 @@ packages = [
     "darkman",
     "eza",
     "fastfetch",
+    "fish",
     "fonts",
     "fuzzel",
     "git",

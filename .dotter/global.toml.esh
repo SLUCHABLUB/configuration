@@ -61,6 +61,12 @@ eza = ["eza"]
 [fastfetch.variables.commands]
 fastfetch = ["fastfetch"]
 
+[fish.files]
+"fish/configuration/fish/config.fish" = "<%= "$config" %>/fish/config.fish"
+
+[fish.variables.commands]
+fish = ["fish", "starship"]
+
 [fonts.files]
 "fonts/configuration/fontconfig/fonts.conf" = "<%= "$config" %>/fontconfig/fonts.conf"
 
