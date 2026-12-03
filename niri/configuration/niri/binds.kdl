@@ -10,7 +10,7 @@ binds {
     Mod+L repeat=false allow-when-locked=true { spawn "lock"; }
     Mod+O repeat=false { spawn-sh r#"pid="$(niri msg --json focused-window | jq '.pid // empty')" && [ -n "$pid" ] && spawn-log "$pid""#; }
     Mod+Q repeat=false { close-window; }
-    Mod+R repeat=false { spawn "reload-theme"; }
+    Mod+R repeat=false { spawn "spawn" "reload-theme"; }
     // Allows me to spawn a terminal with one hand.
     Mod+T repeat=false { spawn "spawn" "terminal"; }
     Mod+Aring repeat=false { toggle-window-floating; }
