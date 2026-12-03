@@ -12,8 +12,27 @@ export XDG_STATE_HOME="<%= "${XDG_STATE_HOME:-$HOME/.local/state}" %>"
 # Not part of the XDG Base Directory Specification but respected by some programs.
 export XDG_BIN_HOME="<%= "${XDG_BIN_HOME:-$HOME/.local/bin}" %>"
 
+# Hall of shame
+export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME/java"
+export CARGO_HOME="$XDG_DATA_HOME/cargo"
+export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
+export DOTNET_CLI_HOME="$XDG_DATA_HOME/dotnet"
+export GNUPGHOME="$XDG_DATA_HOME/gnupg"
+export GOPATH="$XDG_DATA_HOME/go"
+export GRADLE_USER_HOME="$XDG_DATA_HOME/gradle"
+export HISTFILE="${XDG_STATE_HOME}/bash/history"
+export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
+export NODE_REPL_HISTORY="$XDG_STATE_HOME/node_repl_history"
+export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
+export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME/npm/config/npm-init.js"
+export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR/npm"
+export NUGET_PACKAGES="$XDG_CACHE_HOME/NuGetPackages"
+export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
+export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
+export STARSHIP_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/starship"
+
 export PATH="$XDG_BIN_HOME:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$CARGO_HOME/bin:$PATH"
 
 if command -v browse >/dev/null
 then

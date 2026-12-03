@@ -2,9 +2,6 @@
 
 [[ $- != *i* ]] && return
 
-# Set up prompt.
-# Starship ignores XDG_CACHE_HOME and writes its logs to ~/.cache/starship otherwise.
-export STARSHIP_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/starship"
 eval "$(starship init bash)"
 
 if [[ ! ${BASH_COMPLETION_VERSINFO:-} &&
@@ -15,8 +12,6 @@ fi
 
 # Set up history
 
-# TODO: move
-HISTFILE="$HOME/.bash_history"
 # Remove duplicates from the history.
 HISTCONTROL=ignoredups:erasedups
 # Append history when exiting the shell.
