@@ -168,6 +168,19 @@ niri = [
     "/usr/lib/polkit-kde-authentication-agent-1",
 ]
 
+[nushell]
+depends = ["darkman", "starship"]
+
+[nushell.files]
+"nushell/configuration/nushell/config.nu" = "<%= "$config" %>/nushell/config.nu"
+"nushell/configuration/nushell/key-bindings.nu" = "<%= "$config" %>/nushell/key-bindings.nu"
+"nushell/configuration/nushell/dark.nuon" = "<%= "$config" %>/nushell/dark.nuon"
+"nushell/configuration/nushell/light.nuon" = "<%= "$config" %>/nushell/light.nuon"
+"nushell/data/theme-hooks/nushell" = "<%= "$data" %>/theme-hooks/nushell"
+
+[nushell.variables.commands]
+nushell = ["nu", "starship"]
+
 [portal.files]
 "portal/configuration/xdg-desktop-portal" = "<%= "$config" %>/xdg-desktop-portal"
 

@@ -61,6 +61,8 @@ words = [
     "mkdir",
     "mkinitcpio",
     "niri",
+    "nuon",
+    "nushell",
     "oomd",
     "pacman",
     "paru",
@@ -163,6 +165,12 @@ extra_ignore_patterns = ['X{6,}']
 [[overrides]]
 paths = ["eza/**"]
 extra_ignore_patterns = ['^\s*\w+:']
+
+[[overrides]]
+paths = ["nushell/**"]
+extra_words = ["autoload"]
+# Keys in the theme are defined by nushell.
+extra_ignore_patterns = ['^\s*[\w-]+:']
 
 [[overrides]]
 paths = ["**/*.tmTheme.esh"]

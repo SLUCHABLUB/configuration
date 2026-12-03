@@ -15,6 +15,7 @@ packages = [
     "kitty",
     "mako",
     "niri",
+    "nushell",
     "portal",
     "sh",
     "shellcheck",

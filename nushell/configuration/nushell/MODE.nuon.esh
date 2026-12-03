@@ -1,0 +1,139 @@
+<%
+# Prints a style with the colour as the foreground and its tint as the background.
+style() {
+    foreground="$(tilia get-colour "$1" | tr -d '\n')"
+    background="$(tilia get-background --level primary "$1" | tr -d '\n')"
+
+    printf '{ fg: "%s", bg: "%s" }\n' "$foreground" "$background"
+}
+
+# Prints a style with only a foreground.
+foreground() {
+    printf '{ fg: "%s" }\n' "$(tilia get-colour "$1" | tr -d '\n')"
+}
+
+# Prints a style with only a background.
+background() {
+    printf '{ bg: "%s" }\n' "$(tilia get-colour "$1" | tr -d '\n')"
+}
+
+# Prints a colour in the form used by LS_COLORS.
+ls_colour() {
+    printf '38;2;%s' "$(tilia get-colour "$1" r,g,b | tr -d '\n' | tr ',' ';')"
+}
+-%>
+# Tilia (<%= "$TILIA_MODE" %>) theme for nushell.
+{
+    color_config: {
+        # Syntax highlighting.
+        shape_string: <% style green -%>
+        shape_string_interpolation: <% style green -%>
+        shape_raw_string: <% style green -%>
+        shape_globpattern: <% style green -%>
+        shape_glob_interpolation: <% style green -%>
+        shape_match_pattern: <% style green -%>
+        shape_bool: <% style cyan -%>
+        shape_int: <% style cyan -%>
+        shape_float: <% style cyan -%>
+        shape_range: <% style cyan -%>
+        shape_binary: <% style cyan -%>
+        shape_datetime: <% style cyan -%>
+        shape_nothing: <% style cyan -%>
+        shape_literal: <% style cyan -%>
+        shape_keyword: <% style orange -%>
+        shape_internalcall: <% style blue -%>
+        shape_external: <% style blue -%>
+        shape_external_resolved: <% style blue -%>
+        shape_signature: <% style purple -%>
+        shape_flag: <% style purple -%>
+        shape_directory: <% style purple -%>
+        shape_garbage: <% style red -%>
+        shape_record: <% foreground unimportant -%>
+        shape_list: <% foreground unimportant -%>
+        shape_table: <% foreground unimportant -%>
+        shape_block: <% foreground unimportant -%>
+        shape_closure: <% foreground unimportant -%>
+        shape_operator: <% foreground unimportant -%>
+        shape_pipe: <% foreground unimportant -%>
+        shape_redirection: <% foreground unimportant -%>
+        shape_matching_brackets: <% background selection -%>
+        shape_filepath: <% foreground text -%>
+        shape_externalarg: <% foreground text -%>
+        shape_variable: <% foreground text -%>
+        shape_vardecl: <% foreground text -%>
+        shape_custom: <% foreground text -%>
+
+        # Values.
+        bool: <% style cyan -%>
+        int: <% style cyan -%>
+        float: <% style cyan -%>
+        filesize: <% style cyan -%>
+        duration: <% style cyan -%>
+        datetime: <% style cyan -%>
+        range: <% style cyan -%>
+        semver: <% style cyan -%>
+        semver-range: <% style cyan -%>
+        string: <% foreground text -%>
+        glob: <% foreground text -%>
+        cell-path: <% foreground text -%>
+        binary: <% foreground text -%>
+        list: <% foreground text -%>
+        record: <% foreground text -%>
+        closure: <% foreground text -%>
+        block: <% foreground text -%>
+        custom: <% foreground text -%>
+        nothing: <% foreground unimportant -%>
+        empty: <% foreground unimportant -%>
+
+        # The bytes of binary values.
+        binary_printable: <% foreground text -%>
+        binary_whitespace: <% foreground unimportant -%>
+        binary_null_char: <% foreground disabled -%>
+        binary_ascii_other: <% style orange -%>
+        binary_non_ascii: <% style purple -%>
+
+        # Tables.
+        header: {fg: "<% tilia get-colour text | tr -d '\n' %>", attr: bu}
+        separator: <% foreground border -%>
+        row_index: <% foreground unimportant -%>
+        leading_trailing_space_bg: <% background hover -%>
+
+        # The line editor.
+        hints: <% foreground disabled -%>
+        selection: <% background selection -%>
+        selection_cursor: <% background selection -%>
+        search_result: <% style yellow -%>
+
+        # The startup banner.
+        banner_foreground: <% foreground text -%>
+        banner_highlight1: <% foreground green -%>
+        banner_highlight2: <% foreground purple -%>
+    }
+
+    menu: {
+        text: <% foreground text -%>
+        selected_text: <% background selection -%>
+        description_text: <% foreground unimportant -%>
+        match_text: <% foreground purple -%>
+        selected_match_text: {fg: "<% tilia get-colour purple | tr -d '\n' %>", bg: "<% tilia get-colour selection | tr -d '\n' %>"}
+    }
+
+    explore: {
+        status: {
+            success: <% style green -%>
+            error: <% style red -%>
+        }
+        highlight: <% style yellow -%>
+        selected_cell: <% background selection -%>
+    }
+
+    ls_colours: [
+        "di=<% ls_colour purple %>" # Directory.
+        "ln=<% ls_colour green %>" # Symbolic link.
+        "or=<% ls_colour red %>" # Orphan, a symbolic link to a missing file.
+        "mi=<% ls_colour red %>" # Missing, the file an orphan points to.
+        "ex=<% ls_colour blue %>" # Executable.
+        "bd=<% ls_colour orange %>" # Block device.
+        "cd=<% ls_colour orange %>" # Character device.
+    ]
+}
