@@ -120,6 +120,9 @@ sudo dotter deploy
 - steam?
 - tailscale?
 - yetris?
+- disallow processes from reading other processes memory (ptrace_scope=2, core dump disable)
+- disc encryption?
+- encrypted swap?
 
 ### Pre migration
 

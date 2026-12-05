@@ -92,6 +92,7 @@ words = [
     "pipewire",
     "playerctl",
     "prismlauncher",
+    "ptrace",
     "quickshell",
     "rclone",
     "readlink",
