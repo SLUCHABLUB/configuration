@@ -34,14 +34,9 @@ stale() {
     fi
 {{/if}}
 
-{{#if dotter.packages.udev}}
+{{#if (or dotter.packages.udev dotter.packages.joycond)}}
     echo "Reloading udev rules."
     udevadm control --reload
-{{else}}
-    {{#if dotter.packages.joycond}}
-        echo "Reloading udev rules."
-        udevadm control --reload
-    {{/if}}
 {{/if}}
 
 {{#if dotter.packages.docker}}
