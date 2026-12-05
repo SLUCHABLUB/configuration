@@ -50,4 +50,4 @@
     undo = reset --soft HEAD^
     unstage = restore --staged
 [worktree]
-	guessRemote = true
+    guessRemote = true
