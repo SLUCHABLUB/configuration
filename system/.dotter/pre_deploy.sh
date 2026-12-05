@@ -25,17 +25,17 @@ missing=false
         echo "Cannot find the directory of PAM's modules, since login does not load libpam" >&2
         missing=true
     fi
-{{/if}}
 
-{{#each pam_modules as |names package|}}
-    {{#each names as |module|}}
-        if [ -n "$pam_library" ] && [ ! -e "$pam_module_directory/{{module}}" ]
-        then
-            echo "{{package}} needs the PAM module {{module}}, which is not installed" >&2
-            missing=true
-        fi
+    {{#each pam_modules as |names package|}}
+        {{#each names as |module|}}
+            if [ -n "$pam_library" ] && [ ! -e "$pam_module_directory/{{module}}" ]
+            then
+                echo "{{package}} needs the PAM module {{module}}, which is not installed" >&2
+                missing=true
+            fi
+        {{/each}}
     {{/each}}
-{{/each}}
+{{/if}}
 
 if [ "$missing" = true ]
 then

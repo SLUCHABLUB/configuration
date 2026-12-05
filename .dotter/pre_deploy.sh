@@ -13,15 +13,17 @@ missing=false
     {{/each}}
 {{/each}}
 
-{{#each fonts as |names package|}}
-    {{#each names as |font|}}
-        if [ -z "$(fc-list ":family={{font}}" family)" ]
-        then
-            echo "{{package}} needs the font {{font}}, which is not installed" >&2
-            missing=true
-        fi
+{{#if fonts}}
+    {{#each fonts as |names package|}}
+        {{#each names as |font|}}
+            if [ -z "$(fc-list ":family={{font}}" family)" ]
+            then
+                echo "{{package}} needs the font {{font}}, which is not installed" >&2
+                missing=true
+            fi
+        {{/each}}
     {{/each}}
-{{/each}}
+{{/if}}
 
 # Succeeds if a path exists in any of the data directories.
 has_data() (
@@ -40,25 +42,29 @@ has_data() (
     return 1
 )
 
-{{#each portals as |names package|}}
-    {{#each names as |portal|}}
-        if ! has_data "xdg-desktop-portal/portals/{{portal}}.portal"
-        then
-            echo "{{package}} needs the {{portal}} portal, which is not installed" >&2
-            missing=true
-        fi
+{{#if portals}}
+    {{#each portals as |names package|}}
+        {{#each names as |portal|}}
+            if ! has_data "xdg-desktop-portal/portals/{{portal}}.portal"
+            then
+                echo "{{package}} needs the {{portal}} portal, which is not installed" >&2
+                missing=true
+            fi
+        {{/each}}
     {{/each}}
-{{/each}}
+{{/if}}
 
-{{#each gtk_themes as |names package|}}
-    {{#each names as |theme|}}
-        if ! has_data "themes/{{theme}}"
-        then
-            echo "{{package}} needs the GTK theme {{theme}}, which is not installed" >&2
-            missing=true
-        fi
+{{#if gtk_themes}}
+    {{#each gtk_themes as |names package|}}
+        {{#each names as |theme|}}
+            if ! has_data "themes/{{theme}}"
+            then
+                echo "{{package}} needs the GTK theme {{theme}}, which is not installed" >&2
+                missing=true
+            fi
+        {{/each}}
     {{/each}}
-{{/each}}
+{{/if}}
 
 if [ "$missing" = true ]
 then
