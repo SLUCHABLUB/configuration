@@ -62,47 +62,47 @@ sudo dotter deploy
 
 ## To-Do List
 
-- fix JS/TS doc comments in zed
-- back up XDG_DATA_HOME to oak?
-- hibernation?
-- kitten ssh copies kitty's own terminfo to other machines, which cannot clear the scrollback
-- BitWarden finger print
-
-- fix whatever is going on the the btop config
-- look over fastfetch (it also prints the C locale)
 - a clipboard manager or at least wl-clip-persist
-- find a nice serif/math font that isn't just the typst default
-- a keyboard layout (console && Wayland)
 - a console font (of jetbrains mono)
+- a keyboard layout (console && Wayland)
+- back up XDG_DATA_HOME to oak?
+- find a nice serif/math font that isn't just the typst default
+- fix whatever is going on the the btop config
+- kitten ssh copies kitty's own terminfo to other machines, which cannot clear the scrollback
+- look over fastfetch (it also prints the C locale)
 
-- sudo configuration
-- general browser setting
-- browser extensions
-- the root user's configuration (another clone?)
+### Pre migration
+
 - `packages.txt` from `pacman -Qqe`
-- a package that sets up a user `nelli` and warns if no password is set
 - a package that set's the host name from local.toml or that warns if none is set
-- list of enabled services that are started by post-deploy
+- a package that sets up a user `nelli` and warns if no password is set
+- auto generate .global.toml and local template
+- BitWarden finger print
+- browser extensions
 - fstab validation?
+- general browser setting
+- hibernation?
+- list of enabled services that are started by post-deploy
 - makepkg config
 - reflector config (Arch)
-
-- auto generate .global.toml and local template
-
-- better nu prompt character
+- sudo configuration
+- the root user's configuration (another clone?)
 
 ### Theme
 
+- the big theme refactor (json & jinja)
+
+- discord (vesktop)
+- GRUB
 - KDE apps
     - kdeconnect
     - kdenlive
     - ksudoku
     - kwalletmanager
 - prismlauncher
-- discord (vesktop)
-- GRUB
 
-- the big theme refactor (json & jinja)
+- better nu prompt character
+- fix JS/TS doc comments in zed
 
 blocked on the big theme refactor:
 - delta: diff backgrounds (`plus-style`, `minus-style` and their `emph` variants) from tints
@@ -112,21 +112,20 @@ blocked on the big theme refactor:
 ### Key-Bindings
 
 - bash line editor?
-- moor (or other page) key-binds
 - kitty: `ctrl+c` copies the entire prompt if nothing is selected (probably needs shell integration or readline)
+- moor (or other page) key-binds
 
 ### Potential Additions
 
-- a login manager
-- quickshell
 - `/etc/skel`
-- switch to LibreWolf
-- switch shell
-
-- zram
 - `/etc/systemd/system/<unit>.d` overrides
-- sysctl config
+- a login manager
 - modprobe config
+- quickshell
+- switch shell
+- switch to LibreWolf
+- sysctl config
+- zram
 
 ## External Content
 
