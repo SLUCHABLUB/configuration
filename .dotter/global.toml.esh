@@ -10,8 +10,15 @@ default_target_type = "symbolic"
 depends = ["sh"]
 
 [bash.files]
-"bash/.bashrc" = "~/.bashrc"
-"bash/.bash_login" = "~/.bash_login"
+"bash/configuration/bash/bashrc" = "<%= "$config" %>/bash/bashrc"
+"bash/configuration/bash/aliases.bash" = "<%= "$config" %>/bash/aliases.bash"
+"bash/configuration/bash/completion.bash" = "<%= "$config" %>/bash/completion.bash"
+"bash/configuration/bash/history.bash" = "<%= "$config" %>/bash/history.bash"
+"bash/configuration/bash/key-bindings.bash" = "<%= "$config" %>/bash/key-bindings.bash"
+"bash/configuration/bash/kitty.bash" = "<%= "$config" %>/bash/kitty.bash"
+"bash/configuration/bash/prompt.bash" = "<%= "$config" %>/bash/prompt.bash"
+"bash/configuration/bash/terminal-driver.bash" = "<%= "$config" %>/bash/terminal-driver.bash"
+"bash/configuration/bash/bash_login" = "<%= "$config" %>/bash/bash_login"
 
 [bash.variables.commands]
 bash = ["bash", "starship"]

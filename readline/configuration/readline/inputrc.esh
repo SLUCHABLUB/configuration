@@ -1,5 +1,5 @@
 set completion-ignore-case on
-# Readline would otherwise bind the terminal driver's keys (see .bashrc) over the bindings below.
+# Readline would otherwise bind the terminal driver's keys (see bash's terminal-driver.bash) over the bindings below.
 set bind-tty-special-chars off
 
 # Every default binding is removed first, and the key binding specification is bound below.

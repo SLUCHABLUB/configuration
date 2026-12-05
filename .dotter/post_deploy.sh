@@ -2,6 +2,12 @@
 
 # shellcheck disable=all
 
+{{#if dotter.packages.bash}}
+# Bash only reads its configuration from the home directory.
+ln -sfn "${XDG_CONFIG_HOME:-$HOME/.config}/bash/bashrc" "$HOME/.bashrc"
+ln -sfn "${XDG_CONFIG_HOME:-$HOME/.config}/bash/bash_login" "$HOME/.bash_login"
+{{/if}}
+
 {{#if dotter.packages.bat}}
 bat cache --build
 {{/if}}

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+# shellcheck source=sh/.profile
+source ~/.profile
+# shellcheck source=bash/configuration/bash/bashrc
+source ~/.bashrc

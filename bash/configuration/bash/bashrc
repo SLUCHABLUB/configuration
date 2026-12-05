@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+[[ $- != *i* ]] && return
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}/bash"
+
+# These are ordering sensitive.
+source "$config/prompt.bash"
+source "$config/kitty.bash"
+
+source "$config/aliases.bash"
+source "$config/completion.bash"
+source "$config/history.bash"
+source "$config/key-bindings.bash"
+source "$config/terminal-driver.bash"
+
+unset config
+
+# Ensure a success status.
+:
