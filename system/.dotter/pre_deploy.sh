@@ -14,9 +14,10 @@ missing=true
 {{/each}}
 
 {{#if pam_modules}}
-# PAM loads its modules from the security directory next to its own library.
-# Asking which libpam login loads, rather than the library cache, picks the one of the right architecture.
-pam_library="$(ldd "$(command -v login)" 2>/dev/null | sed -n 's/^.*libpam\.so\.[0-9]* => \(.*\) (.*$/\1/p')"
+# The login command is a known command that links PAM.
+login_command="$(command -v login)"
+# You might have multiple PAM sos installed but this is the canonical one.
+pam_library="$(ldd "$login_command" 2>/dev/null | sed -n 's/^.*libpam\.so\.[0-9]* => \(.*\) (.*$/\1/p')"
 pam_module_directory="$(dirname "$pam_library")/security"
 
 if [ -z "$pam_library" ]
