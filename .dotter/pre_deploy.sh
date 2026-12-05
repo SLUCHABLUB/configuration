@@ -5,22 +5,22 @@
 missing=false
 
 {{#each commands as |names package|}}
-{{#each names as |command|}}
-{{#unless (is_executable command)}}
-echo "{{package}} needs {{command}}, which is not installed" >&2
-missing=true
-{{/unless}}
-{{/each}}
+    {{#each names as |command|}}
+        {{#unless (is_executable command)}}
+            echo "{{package}} needs {{command}}, which is not installed" >&2
+            missing=true
+        {{/unless}}
+    {{/each}}
 {{/each}}
 
 {{#each fonts as |names package|}}
-{{#each names as |font|}}
-if [ -z "$(fc-list ":family={{font}}" family)" ]
-then
-    echo "{{package}} needs the font {{font}}, which is not installed" >&2
-    missing=true
-fi
-{{/each}}
+    {{#each names as |font|}}
+        if [ -z "$(fc-list ":family={{font}}" family)" ]
+        then
+            echo "{{package}} needs the font {{font}}, which is not installed" >&2
+            missing=true
+        fi
+    {{/each}}
 {{/each}}
 
 # Succeeds if a path exists in any of the data directories.
@@ -41,23 +41,23 @@ has_data() (
 )
 
 {{#each portals as |names package|}}
-{{#each names as |portal|}}
-if ! has_data "xdg-desktop-portal/portals/{{portal}}.portal"
-then
-    echo "{{package}} needs the {{portal}} portal, which is not installed" >&2
-    missing=true
-fi
-{{/each}}
+    {{#each names as |portal|}}
+        if ! has_data "xdg-desktop-portal/portals/{{portal}}.portal"
+        then
+            echo "{{package}} needs the {{portal}} portal, which is not installed" >&2
+            missing=true
+        fi
+    {{/each}}
 {{/each}}
 
 {{#each gtk_themes as |names package|}}
-{{#each names as |theme|}}
-if ! has_data "themes/{{theme}}"
-then
-    echo "{{package}} needs the GTK theme {{theme}}, which is not installed" >&2
-    missing=true
-fi
-{{/each}}
+    {{#each names as |theme|}}
+        if ! has_data "themes/{{theme}}"
+        then
+            echo "{{package}} needs the GTK theme {{theme}}, which is not installed" >&2
+            missing=true
+        fi
+    {{/each}}
 {{/each}}
 
 if [ "$missing" = true ]
