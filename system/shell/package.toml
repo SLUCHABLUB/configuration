@@ -2,3 +2,6 @@
 [variables.login_shells]
 nelli = "/usr/bin/bash"
 root = "/usr/bin/bash"
+
+[variables.commands]
+shell = ["chsh", "getent"]

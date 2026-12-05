@@ -1,0 +1,4 @@
+# Hides the single Joy-Cons from programs, so they only see the controller that joycond combines them into.
+# Only root may open them, which joycond runs as.
+SUBSYSTEM=="input", KERNEL=="event*|js*", ATTRS{name}=="Nintendo Switch Left Joy-Con*|Nintendo Switch Right Joy-Con*", TAG-="uaccess", MODE="0600", GROUP="root"
+KERNEL=="hidraw*", KERNELS=="0005:057E:200[67].*", TAG-="uaccess", MODE="0600", GROUP="root"

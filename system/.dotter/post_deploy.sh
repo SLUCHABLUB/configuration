@@ -37,6 +37,11 @@ fi
 {{#if dotter.packages.udev}}
 echo "Reloading udev rules."
 udevadm control --reload
+{{else}}
+{{#if dotter.packages.joycond}}
+echo "Reloading udev rules."
+udevadm control --reload
+{{/if}}
 {{/if}}
 
 {{#if dotter.packages.docker}}

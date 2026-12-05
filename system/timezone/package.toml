@@ -1,3 +1,6 @@
 # Can be overridden for this machine in local.toml.
 [variables]
 timezone = "Europe/Stockholm"
+
+[variables.commands]
+timezone = ["timedatectl"]

@@ -1,0 +1,8 @@
+[variables.fonts]
+fonts = [
+    "JetBrainsMono Nerd Font Mono",
+    "Libertinus Math",
+    "Libertinus Serif",
+    "Noto Sans",
+    "Twemoji",
+]

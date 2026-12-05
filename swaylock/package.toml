@@ -2,3 +2,6 @@ depends = ["darkman"]
 
 [variables.commands]
 swaylock = ["swaylock"]
+
+[variables.fonts]
+swaylock = ["JetBrainsMono Nerd Font"]

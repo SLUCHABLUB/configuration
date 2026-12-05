@@ -2,3 +2,6 @@ depends = ["darkman"]
 
 [variables.commands]
 gtk = ["gsettings"]
+
+[variables.gtk_themes]
+gtk = ["adw-gtk3", "adw-gtk3-dark"]

@@ -45,6 +45,17 @@ A package is a directory with a `package.toml`, and its files are deployed by wh
 The `package.toml` holds the package's dotter settings that its files cannot say, such as `depends` and `variables`,
 and `machine = true` for a package that belongs to a single machine.
 
+A package lists what it needs from the system under its own name in these variables,
+which pre-deploy checks for by what they install rather than by a package manager's package names:
+
+| Variable      | Checked by                                                 |
+| ------------- | ---------------------------------------------------------- |
+| `commands`    | being executable                                           |
+| `fonts`       | being found by `fc-list`                                   |
+| `portals`     | a `<name>.portal` file in `XDG_DATA_DIRS`                  |
+| `gtk_themes`  | a `themes/<name>` directory in `XDG_DATA_DIRS`             |
+| `pam_modules` | being in a PAM module directory (only the system packages) |
+
 ## System Configuration
 
 The system packages live in the `system` directory, which has its own dotter configuration. They are deployed from a separate clone owned by root, so `/etc` never links into a user's home directory.
@@ -92,18 +103,38 @@ sudo dotter deploy
 - fix whatever is going on the the btop config
 - kitten ssh copies kitty's own terminfo to other machines, which cannot clear the scrollback
 - look over fastfetch (it also prints the C locale)
+- picard (with chromaprint)
+- network manager with LU vpn and eduroam (passwords not committed)
+- auto clicker configuration
+- bacon
+- bluetui?
+- claude-code?
+- harper
+- inkscape
+- jolt
+- kdenlive
+- ksudoku
+- mpv
+- nicotine+
+- reaper
+- steam?
+- tailscale?
+- yetris?
 
 ### Pre migration
 
-- `packages.txt` from `pacman -Qqe`
 - a package that set's the host name from local.toml or that warns if none is set
 - a package that sets up a user `nelli` and warns if no password is set
+- an audio package (PipeWire and WirePlumber, checked by their commands and units)
 - browser extensions
 - fstab validation?
 - general browser setting
 - hibernation?
-- list of enabled services that are started by post-deploy
+- list of enabled services that are started by post-deploy (with a pre-deploy check that the units exist), currently enabled by hand:
+    - system: `avahi-daemon` (with nss-mdns), `bluetooth`, `docker`, `fstrim.timer`, `joycond`, `NetworkManager`, `systemd-oomd`, `systemd-resolved`, `systemd-timesyncd`, `tailscaled` and `waydroid-container`
+    - user: `autoclickerd`, `batsignal`, `darkman`, `pipewire`, `pipewire-pulse`, `wireplumber` and `xdg-user-dirs`
 - makepkg config
+- `nsswitch.conf` with `mdns_minimal` (currently edited by hand)
 - reflector config (Arch)
 - sudo configuration
 - the root user's configuration (another clone?)
@@ -120,6 +151,7 @@ sudo dotter deploy
     - ksudoku
     - kwalletmanager
 - prismlauncher
+- audacity
 
 - better nu prompt character
 - fix JS/TS doc comments in zed

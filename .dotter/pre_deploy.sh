@@ -13,6 +13,53 @@ missing=true
 {{/each}}
 {{/each}}
 
+{{#each fonts as |names package|}}
+{{#each names as |font|}}
+if [ -z "$(fc-list ":family={{font}}" family)" ]
+then
+    echo "{{package}} needs the font {{font}}, which is not installed" >&2
+    missing=true
+fi
+{{/each}}
+{{/each}}
+
+# Succeeds if a path exists in any of the data directories.
+has_data() (
+    path="$1"
+    IFS=:
+    set -o noglob
+
+    for directory in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+    do
+        if [ -e "$directory/$path" ]
+        then
+            return 0
+        fi
+    done
+
+    return 1
+)
+
+{{#each portals as |names package|}}
+{{#each names as |portal|}}
+if ! has_data "xdg-desktop-portal/portals/{{portal}}.portal"
+then
+    echo "{{package}} needs the {{portal}} portal, which is not installed" >&2
+    missing=true
+fi
+{{/each}}
+{{/each}}
+
+{{#each gtk_themes as |names package|}}
+{{#each names as |theme|}}
+if ! has_data "themes/{{theme}}"
+then
+    echo "{{package}} needs the GTK theme {{theme}}, which is not installed" >&2
+    missing=true
+fi
+{{/each}}
+{{/each}}
+
 if [ "$missing" = true ]
 then
     exit 1

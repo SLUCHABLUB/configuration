@@ -2,3 +2,6 @@ depends = ["darkman"]
 
 [variables.commands]
 mako = ["mako"]
+
+[variables.fonts]
+mako = ["JetBrains Mono NerdFont"]

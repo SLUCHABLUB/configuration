@@ -1,0 +1,2 @@
+[variables.pam_modules]
+pam = ["pam_fprintd.so", "pam_kwallet5.so"]

@@ -2,3 +2,6 @@ depends = ["darkman", "spawn"]
 
 [variables.commands]
 fuzzel = ["fuzzel"]
+
+[variables.fonts]
+fuzzel = ["JetBrainsMono Nerd Font"]

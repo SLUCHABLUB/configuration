@@ -2,3 +2,6 @@ depends = ["darkman"]
 
 [variables.commands]
 kitty = ["infocmp", "kitty", "moor", "tic"]
+
+[variables.fonts]
+kitty = ["JetBrainsMono Nerd Font Mono"]

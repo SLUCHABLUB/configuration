@@ -1,0 +1,2 @@
+[variables.portals]
+portal = ["darkman", "gnome", "kde"]

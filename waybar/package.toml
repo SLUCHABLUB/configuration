@@ -2,3 +2,6 @@ depends = ["darkman"]
 
 [variables.commands]
 waybar = ["waybar", "brightnessctl", "killall", "wpctl"]
+
+[variables.fonts]
+waybar = ["JetBrainsMono Nerd Font"]

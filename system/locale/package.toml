@@ -1,2 +1,5 @@
 # locale-gen reads usr/local/share/i18n/locales before glibc's own locales,
 # which is why the en_SE@dotdecimal definition can live there.
+
+[variables.commands]
+locale = ["locale-gen"]
