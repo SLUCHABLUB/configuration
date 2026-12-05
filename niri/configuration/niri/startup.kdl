@@ -3,7 +3,7 @@ spawn-at-startup "spawn" "swayidle"
 spawn-at-startup "spawn" "mako"
 spawn-at-startup "spawn" "waybar"
 
-spawn-at-startup "spawn" "/usr/bin/kwalletd6"
+spawn-at-startup "spawn" "/usr/lib/pam_kwallet_init"
 spawn-at-startup "spawn" "/usr/lib/polkit-kde-authentication-agent-1"
 
 // Fix the portals (copied from the Arch Wiki).

@@ -87,6 +87,7 @@ sudo dotter deploy
 - a console font (of jetbrains mono)
 - a keyboard layout (console && Wayland)
 - back up XDG_DATA_HOME to oak?
+- Bitwarden: unlock with only a fingerprint after the app starts (Linux requires the master password or PIN first)
 - find a nice serif/math font that isn't just the typst default
 - fix whatever is going on the the btop config
 - kitten ssh copies kitty's own terminfo to other machines, which cannot clear the scrollback
@@ -97,7 +98,6 @@ sudo dotter deploy
 - `packages.txt` from `pacman -Qqe`
 - a package that set's the host name from local.toml or that warns if none is set
 - a package that sets up a user `nelli` and warns if no password is set
-- BitWarden finger print
 - browser extensions
 - fstab validation?
 - general browser setting

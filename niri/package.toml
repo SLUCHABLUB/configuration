@@ -9,5 +9,6 @@ niri = [
     "kwalletd6",
     "playerctl",
     "wpctl",
+    "/usr/lib/pam_kwallet_init",
     "/usr/lib/polkit-kde-authentication-agent-1",
 ]

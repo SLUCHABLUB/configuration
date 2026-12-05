@@ -1,0 +1,10 @@
+#%PAM-1.0
+
+# Lets a finger answer polkit's prompts, such as Bitwarden's unlock with system authentication.
+# pam_fprintd is sufficient rather than required: a failed or absent finger falls through to the password.
+# This replaces polkit's own /usr/lib/pam.d/polkit-1, which only asks for the password.
+auth       sufficient   pam_fprintd.so
+auth       include      system-auth
+account    include      system-auth
+password   include      system-auth
+session    include      system-auth

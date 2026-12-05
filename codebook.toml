@@ -17,6 +17,7 @@ words = [
     # Programs and projects
     "avahi",
     "basedpyright",
+    "Bitwarden",
     "brightnessctl",
     "btop",
     "ccache",
@@ -349,7 +350,7 @@ extra_words = [
 
 [[overrides]]
 paths = ["system/pam/**"]
-extra_words = ["keyring"]
+extra_words = ["Bitwarden's", "blowfish", "kdewallet", "kwallet", "kwalletd", "niri's", "polkit's"]
 
 [[overrides]]
 paths = ["system/systemd/etc/systemd/resolved.conf.d/*"]
