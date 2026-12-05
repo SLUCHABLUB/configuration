@@ -126,7 +126,6 @@ sudo dotter deploy
 
 ### Pre migration
 
-- a package that sets up a user `nelli` and warns if no password is set
 - an audio package (PipeWire and WirePlumber, checked by their commands and units)
 - browser extensions
 - fstab validation?

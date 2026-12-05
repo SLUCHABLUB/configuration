@@ -1,7 +1,0 @@
-# Can be overridden for this machine in local.toml, for example to change only root.
-[variables.login_shells]
-nelli = "/usr/bin/bash"
-root = "/usr/bin/bash"
-
-[variables.commands]
-shell = ["chsh", "getent"]

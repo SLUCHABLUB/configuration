@@ -1,0 +1,10 @@
+[variables.users.nelli]
+shell = "/usr/bin/bash"
+groups = ["input", "wheel"]
+
+[variables.users.root]
+home = "/root"
+shell = "/usr/bin/bash"
+
+[variables.commands]
+users = ["chsh", "getent", "id", "passwd", "useradd", "usermod"]

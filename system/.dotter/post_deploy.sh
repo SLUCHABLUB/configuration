@@ -76,18 +76,38 @@ if [ "$current_timezone" != "{{timezone}}" ]; then
 fi
 {{/if}}
 
-{{#if dotter.packages.shell}}
+{{#if dotter.packages.users}}
+# Creates the account, with its home directory, if it does not exist yet.
+create_account() {
+	account="$1"
+	home="$2"
+
+	if getent passwd "$account" >/dev/null; then
+		return 0
+	fi
+
+	echo "Creating the account $account."
+	useradd --create-home --home-dir "$home" "$account"
+}
+
+# The home directory is only chosen when the account is created, since moving it is up to the user.
+check_home() {
+	account="$1"
+	home="$2"
+
+	current_home="$(getent passwd "$account" | cut --delimiter=: --fields=6)"
+
+	if [ "$current_home" != "$home" ]; then
+		echo "The home directory of $account is $current_home rather than $home, leaving it alone." >&2
+	fi
+}
+
 # chsh is the only supported way to write the shell field of /etc/passwd.
 set_login_shell() {
 	account="$1"
 	login_shell="$2"
 
 	current_shell="$(getent passwd "$account" | cut --delimiter=: --fields=7)"
-
-	if [ -z "$current_shell" ]; then
-		echo "There is no account called $account on this machine, leaving its login shell alone." >&2
-		return 0
-	fi
 
 	if [ "$current_shell" = "$login_shell" ]; then
 		return 0
@@ -108,7 +128,58 @@ set_login_shell() {
 	chsh --shell "$login_shell" "$account"
 }
 
-{{#each login_shells as |login_shell account|}}
-set_login_shell "{{account}}" "{{login_shell}}"
+# Succeeds if the account is in the group, either as its primary group or as a supplementary one.
+is_in_group() {
+	account="$1"
+	group="$2"
+
+	id --name --groups "$account" | tr ' ' '\n' | grep --quiet --line-regexp --fixed-strings "$group"
+}
+
+# Adds the account to the listed groups, and reports the groups it is in that are not listed.
+# Groups are never removed, since losing one like wheel could lock the user out.
+set_groups() {
+	account="$1"
+	shift
+
+	for group in "$@"; do
+		if ! getent group "$group" >/dev/null; then
+			echo "There is no group called $group, so $account is not added to it." >&2
+		elif ! is_in_group "$account" "$group"; then
+			echo "Adding $account to the group $group."
+			usermod --append --groups "$group" "$account"
+		fi
+	done
+
+	primary_group="$(id --name --group "$account")"
+
+	for group in $(id --name --groups "$account"); do
+		case " $primary_group $* " in
+		*" $group "*) ;;
+		*) echo "$account is in the group $group, which is not listed." >&2 ;;
+		esac
+	done
+}
+
+# passwd reports P for a usable password, NP for none and L for a locked one, which new accounts have.
+check_password() {
+	account="$1"
+
+	case "$(passwd --status "$account" | cut --delimiter=' ' --fields=2)" in
+	NP) echo "$account has no password, so anyone can log in as it. Set one with passwd $account." >&2 ;;
+	L) echo "$account has no usable password. Set one with passwd $account." >&2 ;;
+	esac
+}
+
+{{#each users as |user account|}}
+home_directory="{{#if user.home}}{{user.home}}{{else}}/home/{{account}}{{/if}}"
+
+create_account "{{account}}" "$home_directory"
+check_home "{{account}}" "$home_directory"
+{{#if user.shell}}
+set_login_shell "{{account}}" "{{user.shell}}"
+{{/if}}
+set_groups "{{account}}"{{#if user.groups}}{{#each user.groups}} "{{this}}"{{/each}}{{/if}}
+check_password "{{account}}"
 {{/each}}
 {{/if}}
