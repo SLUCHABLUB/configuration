@@ -1,0 +1,4 @@
+depends = ["darkman", "spawn"]
+
+[variables.commands]
+wallpapers = ["darkman", "killall", "shuf", "swaybg"]

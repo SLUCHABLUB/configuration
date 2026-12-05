@@ -1,0 +1,151 @@
+#!/bin/sh
+
+# Generates dotter's global.toml and local.toml.template from the package directories.
+#
+# A package is a directory with a package.toml in it.
+# The package.toml holds what the files cannot say, written as dotter's settings for that package:
+# depends, variables, and "machine = true" for packages that belong to a single machine.
+# Its table headers are written without the package name, for example [variables] instead of [kitty.variables],
+# and only table headers may start a line with "[".
+#
+# Every file in a package is deployed, to a place given by where it is in the package.
+# For the user packages, in the repository root:
+#
+#   configuration/path  to XDG_CONFIG_HOME/path
+#   data/path           to XDG_DATA_HOME/path
+#   executables/path    to XDG_BIN_HOME/path
+#   home/path           to ~/path
+#
+# For the system packages, in the system directory:
+#
+#   path                to /path
+#
+# Templates (*.esh), .gitignore files and package.toml are never deployed,
+# and neither are other files at the top of a user package, which are helpers for the templates.
+#
+# Usage: ./generate-dotter-configuration [user|system]   (default: user)
+
+set -e
+
+kind="${1:-user}"
+
+case "$kind" in
+user) root="$(dirname "$0")" ;;
+system) root="$(dirname "$0")/system" ;;
+*)
+    echo "usage: $0 [user|system]" >&2
+    exit 1
+    ;;
+esac
+
+cd "$root"
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+executables="${XDG_BIN_HOME:-$HOME/.local/bin}"
+
+# Prints the value as a TOML string.
+toml_string() {
+    printf '"%s"' "$(printf '%s' "$1" | sed 's/[\\"]/\\&/g')"
+}
+
+# Prints where a file in a package is deployed to, or nothing if it is not deployed.
+# The path is relative to the package.
+target() {
+    path="$1"
+
+    if [ "$kind" = system ]
+    then
+        printf '/%s\n' "$path"
+        return
+    fi
+
+    case "$path" in
+    configuration/*) printf '%s/%s\n' "$config" "${path#configuration/}" ;;
+    data/*) printf '%s/%s\n' "$data" "${path#data/}" ;;
+    executables/*) printf '%s/%s\n' "$executables" "${path#executables/}" ;;
+    home/*) printf '%s/%s\n' "$HOME" "${path#home/}" ;;
+    */*) echo "$package/$path is in a directory that is not deployed" >&2 ;;
+    esac
+}
+
+# Prints the package's settings from its package.toml, under the package's name.
+print_settings() {
+    printf '[%s]\n' "$package"
+
+    # Drops the machine line, which is not a dotter setting,
+    # and puts the package's name in front of the table headers.
+    grep -vx 'machine = true' "$package/package.toml" |
+        sed "s/^\[/[$package./"
+}
+
+# Prints the package's files with where they are deployed to.
+print_files() {
+    printf '[%s.files]\n' "$package"
+
+    find "$package" -type f ! -name package.toml ! -name '*.esh' ! -name .gitignore |
+        LC_ALL=C sort |
+        while IFS= read -r file
+        do
+            destination="$(target "${file#"$package"/}")"
+
+            if [ -n "$destination" ]
+            then
+                printf '%s = %s\n' "$(toml_string "$file")" "$(toml_string "$destination")"
+            fi
+        done
+}
+
+is_machine_package() {
+    grep -qx 'machine = true' "$package/package.toml"
+}
+
+packages="$(
+    find . -mindepth 2 -maxdepth 2 -name package.toml |
+        sed 's|^\./||; s|/package\.toml$||' |
+        LC_ALL=C sort
+)"
+
+{
+    echo '# AUTO GENERATED'
+    echo
+    echo '[settings]'
+    echo '# Never guess that a file is a handlebars template.'
+    echo 'default_target_type = "symbolic"'
+
+    for package in $packages
+    do
+        echo
+        print_settings
+        echo
+        print_files
+    done
+} >.dotter/global.toml
+
+{
+    echo '# AUTO GENERATED'
+    echo
+    echo 'packages = ['
+
+    for package in $packages
+    do
+        if ! is_machine_package
+        then
+            printf '    %s,\n' "$(toml_string "$package")"
+        fi
+    done
+
+    machine_packages="$(for package in $packages; do is_machine_package && echo "$package"; done || true)"
+
+    if [ -n "$machine_packages" ]
+    then
+        echo '    # The package of this machine, if it has one.'
+
+        for package in $machine_packages
+        do
+            printf '    # %s,\n' "$(toml_string "$package")"
+        done
+    fi
+
+    echo ']'
+} >.dotter/local.toml.template

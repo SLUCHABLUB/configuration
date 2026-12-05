@@ -1,0 +1,4 @@
+depends = ["darkman"]
+
+[variables.commands]
+kde = ["kreadconfig6", "kwriteconfig6", "plasma-apply-colorscheme"]

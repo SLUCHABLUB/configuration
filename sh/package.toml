@@ -1,0 +1,4 @@
+depends = ["textadept"]
+
+[variables.commands]
+sh = ["bat"]

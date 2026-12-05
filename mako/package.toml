@@ -1,0 +1,4 @@
+depends = ["darkman"]
+
+[variables.commands]
+mako = ["mako"]

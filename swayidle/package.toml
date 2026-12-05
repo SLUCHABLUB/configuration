@@ -1,0 +1,4 @@
+depends = ["swaylock"]
+
+[variables.commands]
+swayidle = ["swayidle", "niri"]

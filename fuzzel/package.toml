@@ -1,0 +1,4 @@
+depends = ["darkman", "spawn"]
+
+[variables.commands]
+fuzzel = ["fuzzel"]

@@ -28,6 +28,7 @@ words = [
     "darkman",
     "dbus",
     "dotter",
+    "dotter's",
     "esh",
     "eza",
     "fastfetch",
@@ -40,6 +41,7 @@ words = [
     "glibc's",
     "gsettings",
     "hostnamectl",
+    "infocmp",
     "initramfs",
     "inputrc",
     "kde",
@@ -242,6 +244,7 @@ paths = [
     "*/executables/*",
     "bash/**",
     "build",
+    "generate-dotter-configuration",
     "git/configuration/git/config",
     "git/data/git-hooks/*",
     "readline/configuration/readline/inputrc.esh",
@@ -278,7 +281,7 @@ extra_words = [
 extra_ignore_patterns = ['^output ".*"']
 
 [[overrides]]
-paths = ["sh/.profile.esh"]
+paths = ["sh/home/.profile.esh"]
 extra_words = [
     "GNUPGHOME",
     "GOPATH",

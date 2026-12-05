@@ -1,0 +1,4 @@
+depends = ["darkman"]
+
+[variables.commands]
+git = ["git", "delta", "codebook-lsp", "shellcheck"]

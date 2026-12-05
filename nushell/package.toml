@@ -1,0 +1,4 @@
+depends = ["darkman", "starship"]
+
+[variables.commands]
+nushell = ["nu", "starship"]

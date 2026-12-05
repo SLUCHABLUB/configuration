@@ -1,0 +1,2 @@
+[variables.commands]
+shellcheck = ["shellcheck"]

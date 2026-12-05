@@ -6,6 +6,9 @@
 # and TILIA_MODE set accordingly.
 # Everything else is a single-output template.
 #
+# Afterwards, the dotter configurations are generated from the packages (see generate-dotter-configuration),
+# which needs the templates' outputs to exist.
+#
 # Usage: ./build [generate|clean]   (default: generate)
 
 set -e
@@ -54,8 +57,16 @@ clean_one() {
 }
 
 case "${1:-generate}" in
-generate) for_each_output generate_one ;;
-clean) for_each_output clean_one ;;
+generate)
+    for_each_output generate_one
+    ./generate-dotter-configuration user
+    ./generate-dotter-configuration system
+    ;;
+clean)
+    for_each_output clean_one
+    rm -f .dotter/global.toml .dotter/local.toml.template
+    rm -f system/.dotter/global.toml system/.dotter/local.toml.template
+    ;;
 *)
     echo "usage: $0 [build|clean]" >&2
     exit 2

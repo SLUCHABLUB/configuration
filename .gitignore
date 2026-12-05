@@ -2,7 +2,10 @@
 .dotter/cache.toml
 .dotter/cache/
 .dotter/global.toml
-sh/.profile
+.dotter/local.toml.template
+sh/home/.profile
 system/.dotter/local.toml
 system/.dotter/cache.toml
 system/.dotter/cache/
+system/.dotter/global.toml
+system/.dotter/local.toml.template

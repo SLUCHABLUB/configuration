@@ -1,0 +1,13 @@
+depends = ["darkman", "spawn", "swaylock"]
+
+[variables.commands]
+niri = [
+    "niri",
+    "brightnessctl",
+    "dbus-update-activation-environment",
+    "jq",
+    "kwalletd6",
+    "playerctl",
+    "wpctl",
+    "/usr/lib/polkit-kde-authentication-agent-1",
+]

@@ -1,0 +1,4 @@
+depends = ["sh"]
+
+[variables.commands]
+bash = ["bash", "starship"]

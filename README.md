@@ -15,6 +15,11 @@ Each package may have additional dependencies but these are checked by dotter in
 >
 > To use an XDG-user-directories style of naming for the XDG base directories, source `user-style-directories.sh` before running `./build`.
 
+Building generates the templates' outputs and dotter's configuration, including a template for `local.toml`:
+```sh
+./build
+```
+
 Dotter needs a `local.toml` that selects the packages for this machine.
 The template lists every package, so copy it and remove the ones this machine should not have:
 ```sh
@@ -23,13 +28,27 @@ edit .dotter/local.toml
 ```
 
 ```sh
-./build
 dotter deploy
 ```
+
+### Packages
+
+A package is a directory with a `package.toml`, and its files are deployed by where they are in it (see `generate-dotter-configuration`):
+
+| In the package   | Deployed to         |
+| ---------------- | ------------------- |
+| `configuration/` | `XDG_CONFIG_HOME`   |
+| `data/`          | `XDG_DATA_HOME`     |
+| `executables/`   | `XDG_BIN_HOME`      |
+| `home/`          | `~`                 |
+
+The `package.toml` holds the package's dotter settings that its files cannot say, such as `depends` and `variables`,
+and `machine = true` for a package that belongs to a single machine.
 
 ## System Configuration
 
 The system packages live in the `system` directory, which has its own dotter configuration. They are deployed from a separate clone owned by root, so `/etc` never links into a user's home directory.
+Their packages work like the user packages, except that every file is deployed to the same path under `/`.
 
 ```
 GitHub                       origin
@@ -54,7 +73,9 @@ For example if the system configuration is put into `/opt` and the user configur
 ```sh
 cd /opt
 sudo git clone --no-hardlinks ~/Projects/configuration
-cd configuration/system
+cd configuration
+sudo ./generate-dotter-configuration system
+cd system
 sudo cp .dotter/local.toml.template .dotter/local.toml
 sudoedit .dotter/local.toml
 sudo dotter deploy
@@ -76,7 +97,6 @@ sudo dotter deploy
 - `packages.txt` from `pacman -Qqe`
 - a package that set's the host name from local.toml or that warns if none is set
 - a package that sets up a user `nelli` and warns if no password is set
-- auto generate .global.toml and local template
 - BitWarden finger print
 - browser extensions
 - fstab validation?
