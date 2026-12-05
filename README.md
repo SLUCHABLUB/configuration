@@ -137,7 +137,6 @@ sudo dotter deploy
 - makepkg config
 - `nsswitch.conf` with `mdns_minimal` (currently edited by hand)
 - reflector config (Arch)
-- sudo configuration
 - the root user's configuration (another clone?)
 
 ### Theme

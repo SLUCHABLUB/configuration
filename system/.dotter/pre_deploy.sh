@@ -19,7 +19,7 @@ missing=false
     # You might have multiple PAM sos installed but this is the canonical one.
     pam_library="$(ldd "$login_command" 2>/dev/null | sed -n 's/^.*libpam\.so\.[0-9]* => \(.*\) (.*$/\1/p')"
     pam_module_directory="$(dirname "$pam_library")/security"
-    
+
     if [ -z "$pam_library" ]
     then
         echo "Cannot find the directory of PAM's modules, since login does not load libpam" >&2
