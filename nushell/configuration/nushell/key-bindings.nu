@@ -52,6 +52,11 @@ $env.config.keybindings ++= [
     (key-binding delete_word_right alt_shift backspace { edit: DeleteWord })
     (key-binding delete_to_line_end control_shift backspace { edit: CutToLineEnd })
 
+    # Delete (acts as shift + backspace)
+    (key-binding delete_right_with_delete none delete { edit: Delete })
+    (key-binding delete_word_right_with_delete alt delete { edit: DeleteWord })
+    (key-binding delete_to_line_end_with_delete control delete { edit: CutToLineEnd })
+
     # Other
     (key-binding insert_newline shift enter { edit: InsertNewline })
 ]

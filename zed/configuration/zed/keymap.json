@@ -96,6 +96,10 @@
             "shift-backspace": "editor::Delete",
             "shift-alt-backspace": "editor::DeleteToNextWordEnd",
             "ctrl-shift-backspace": "editor::DeleteToEndOfLine",
+            // Delete (acts as shift + backspace)
+            "delete": "editor::Delete",
+            "alt-delete": "editor::DeleteToNextWordEnd",
+            "ctrl-delete": "editor::DeleteToEndOfLine",
             // Special Characters
             "tab": "editor::Tab",
             "shift-tab": "editor::Backtab",
