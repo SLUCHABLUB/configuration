@@ -41,6 +41,7 @@ words = [
     "gsettings",
     "hostnamectl",
     "initramfs",
+    "inputrc",
     "kde",
     "kdeconnect",
     "kdeglobals",
@@ -83,6 +84,7 @@ words = [
     "swaylock",
     "systemctl",
     "tailscaled",
+    "terminfo",
     "textadept",
     "textadept's",
     "tilia",
@@ -150,13 +152,20 @@ extra_ignore_patterns = ['"[\w-]+"\s*:']
 [[overrides]]
 paths = ["bash/**"]
 extra_words = [
+    "eof",
     "erasedups",
+    "histappend",
     "HISTCONTROL",
     "HISTFILE",
-    "histappend",
     "icat",
     "ignoredups",
+    "intr",
     "lla",
+    "lnext",
+    "rprnt",
+    "stty",
+    "susp",
+    "werase",
 ]
 # Templates passed to mktemp.
 extra_ignore_patterns = ['X{6,}']
@@ -221,6 +230,11 @@ extra_words = [
 ]
 
 [[overrides]]
+paths = ["kitty/**"]
+# Word boundaries in regular expressions.
+extra_ignore_patterns = ['\\b\w+\\b']
+
+[[overrides]]
 paths = [
     "**/*.sh",
     "*/data/theme-hooks/*",
@@ -230,6 +244,7 @@ paths = [
     "build",
     "git/configuration/git/config",
     "git/data/git-hooks/*",
+    "readline/configuration/readline/inputrc.esh",
 ]
 extra_words = [
     "esac",
@@ -265,6 +280,9 @@ extra_ignore_patterns = ['^output ".*"']
 [[overrides]]
 paths = ["sh/.profile.esh"]
 extra_words = [
+    "GNUPGHOME",
+    "GOPATH",
+    "HISTFILE",
     "MANPAGER",
     "MANROFFOPT",
     "roff",
@@ -358,6 +376,8 @@ extra_words = [
     "Disambiguating",
     "EDITMSG",
     "ESC",
+    "INITIALIZED",
+    "ipairs",
     "KEYSYMS",
     "resends",
 ]

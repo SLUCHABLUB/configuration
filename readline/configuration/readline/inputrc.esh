@@ -1,0 +1,57 @@
+set completion-ignore-case on
+# Readline would otherwise bind the terminal driver's keys (see .bashrc) over the bindings below.
+set bind-tty-special-chars off
+
+# Every default binding is removed first, and the key binding specification is bound below.
+# Binding a key to an empty macro is the only way to unbind it in this file.
+<%
+INPUTRC=/dev/null bash --norc --noprofile -c 'bind -p' 2>/dev/null |
+    grep '^"' |
+    grep --invert-match ': self-insert$' |
+    while IFS= read -r binding
+    do
+        key="${binding%: *}"
+
+        case "$key" in
+        # Enter, tab and backspace.
+        '"\C-m"' | '"\C-i"' | '"\C-?"') ;;
+        # The arrows, in both of the forms that terminals send.
+        '"\e[A"' | '"\e[B"' | '"\e[C"' | '"\e[D"') ;;
+        '"\eOA"' | '"\eOB"' | '"\eOC"' | '"\eOD"') ;;
+        # Pasting.
+        '"\e[200~"') ;;
+        *) printf '%s: ""\n' "$key" ;;
+        esac
+    done |
+    LC_ALL=C sort -u
+-%>
+
+# Shift + Arrows
+# Nothing: readline has no selection.
+
+# Alt + Arrows
+"\e[1;3D": backward-word
+"\e[1;3C": forward-word
+
+# Control + Arrows
+"\e[1;5D": beginning-of-line
+"\e[1;5C": end-of-line
+
+# Backspace
+# readline cannot distinguish backspace and shift + backspace.
+"\e\C-?": backward-kill-word
+# Kitty sends ^W for alt + backspace, so that the terminal driver can delete words too.
+"\C-w": backward-kill-word
+"\C-H": backward-kill-line
+
+# Delete
+"\e[3~": delete-char
+"\e[3;3~": kill-word
+"\e[3;5~": kill-line
+
+# Control + Letters
+"\C-d": kill-whole-line
+"\C-f": reverse-search-history
+"\C-k": insert-comment
+"\C-l": clear-display
+"\C-z": undo

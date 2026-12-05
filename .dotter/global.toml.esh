@@ -138,7 +138,7 @@ depends = ["darkman"]
 "kitty/data/theme-hooks/kitty" = "<%= "$data" %>/theme-hooks/kitty"
 
 [kitty.variables.commands]
-kitty = ["kitty", "moor"]
+kitty = ["infocmp", "kitty", "moor", "tic"]
 
 [mako]
 depends = ["darkman"]
@@ -189,6 +189,9 @@ nushell = ["nu", "starship"]
 
 [portal.files]
 "portal/configuration/xdg-desktop-portal" = "<%= "$config" %>/xdg-desktop-portal"
+
+[readline.files]
+"readline/configuration/readline/inputrc" = "<%= "$config" %>/readline/inputrc"
 
 [sh]
 depends = ["textadept"]

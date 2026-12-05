@@ -18,6 +18,7 @@ packages = [
     "niri",
     "nushell",
     "portal",
+    "readline",
     "sh",
     "shellcheck",
     "spawn",

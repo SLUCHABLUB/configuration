@@ -43,10 +43,10 @@ def set-kitty-variable [name: string, value: oneof<string, nothing>] {
     }
 }
 
-# Kitty leaves control + l to the line editor while at_prompt is set.
 # Kitty's own clearing moves the prompt away from where the line editor redraws it.
-$env.config.hooks.pre_prompt ++= [{ set-kitty-variable at_prompt "1" }]
-$env.config.hooks.pre_execution ++= [{ set-kitty-variable at_prompt null}]
+# Copying is left to kitty, since this nushell build cannot reach the system clipboard.
+$env.config.hooks.pre_prompt ++= [{ set-kitty-variable handles "clear" }]
+$env.config.hooks.pre_execution ++= [{ set-kitty-variable handles null }]
 
 # Key bindings
 

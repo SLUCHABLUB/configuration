@@ -1,5 +1,5 @@
 -- Integration with the kitty terminal.
--- Setting the in_editor user variable lets kitty pass keys such as ctrl+v through (see kitty.conf).
+-- Setting the handles user variable lets kitty pass keys such as ctrl+v through (see kitty.conf).
 -- Disambiguating keys lets textadept tell apart e.g. ctrl+backspace from ctrl+h.
 -- Colour scheme reports let the theme follow kitty between light and dark.
 -- None of this is used in other terminals,
@@ -13,10 +13,11 @@ kitty.is_terminal = os.getenv('TERM') == 'xterm-kitty'
 local ESCAPE = '\27'
 local BELL = '\7'
 
-local BASE64_ONE = 'MQ=='
-
-local SET_IN_EDITOR = ESCAPE .. ']1337;SetUserVar=in_editor=' .. BASE64_ONE .. BELL
-local UNSET_IN_EDITOR = ESCAPE .. ']1337;SetUserVar=in_editor' .. BELL
+<% handled_jobs='copy paste clear scrolling' -%>
+-- The jobs textadept does itself: <%= "$handled_jobs" %>.
+-- User variable values are base64 encoded.
+local SET_HANDLED_JOBS = ESCAPE .. ']1337;SetUserVar=handles=<%= "$(printf '%s' "$handled_jobs" | base64)" %>' .. BELL
+local UNSET_HANDLED_JOBS = ESCAPE .. ']1337;SetUserVar=handles' .. BELL
 local PUSH_DISAMBIGUATED_KEYS = ESCAPE .. '[>1u'
 local POP_KEYBOARD_MODE = ESCAPE .. '[<u'
 local ENABLE_COLOUR_SCHEME_REPORTS = ESCAPE .. '[?2031h'
@@ -32,7 +33,7 @@ local THEMES_BY_SCHEME = {[1] = 'tilia-arrow-dark', [2] = 'tilia-arrow-light'}
 local function write_to_terminal(sequence) io.stdout:write(sequence):flush() end
 
 local function enter_kitty_mode()
-    write_to_terminal(SET_IN_EDITOR)
+    write_to_terminal(SET_HANDLED_JOBS)
     write_to_terminal(PUSH_DISAMBIGUATED_KEYS)
     write_to_terminal(ENABLE_COLOUR_SCHEME_REPORTS)
     write_to_terminal(REQUEST_COLOUR_SCHEME_REPORT)
@@ -41,7 +42,7 @@ end
 local function leave_kitty_mode()
     write_to_terminal(DISABLE_COLOUR_SCHEME_REPORTS)
     write_to_terminal(POP_KEYBOARD_MODE)
-    write_to_terminal(UNSET_IN_EDITOR)
+    write_to_terminal(UNSET_HANDLED_JOBS)
 end
 
 local function set_theme(theme)

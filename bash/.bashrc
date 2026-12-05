@@ -2,7 +2,49 @@
 
 [[ $- != *i* ]] && return
 
+# The terminal driver turns some keys into actions before programs get them.
+# Only interrupting, quitting, end of file (control + e) and the deletions are kept.
+# Kitty sends ^C for control + i, ^\ for control + shift + e and ^W for alt + backspace.
+if [ -t 0 ]
+then
+    stty \
+        intr '^C'   `# 'End of Text', the universal interrupt byte.` \
+        quit "^\\"  `# control + shift + e` \
+        eof '^E'    `# control + e` \
+        erase '^?'  `# backspace` \
+        werase '^W' `# alt + backspace` \
+        kill '^H'   `# control + backspace` \
+        start undef \
+        stop undef \
+        susp undef \
+        rprnt undef \
+        lnext undef \
+        discard undef \
+        -ixon
+fi
+
 eval "$(starship init bash)"
+
+# Sets a user variable of the kitty window, or removes it when no value is given.
+set_kitty_variable() {
+    if [ "$TERM" != 'xterm-kitty' ]
+    then
+        return
+    fi
+
+    if [ $# -ge 2 ]
+    then
+        printf '\e]1337;SetUserVar=%s=%s\a' "$1" "$(printf '%s' "$2" | base64 --wrap=0)"
+    else
+        printf '\e]1337;SetUserVar=%s\a' "$1"
+    fi
+}
+
+PROMPT_COMMAND+=('set_kitty_variable handles clear')
+PS0+="\$(set_kitty_variable handles)"
+
+# Readline cannot exit the shell by itself.
+bind -x '"\C-q": exit'
 
 if [[ ! ${BASH_COMPLETION_VERSINFO:-} &&
      -f /usr/share/bash-completion/bash_completion ]]
