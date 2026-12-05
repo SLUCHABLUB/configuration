@@ -62,8 +62,13 @@ sudo dotter deploy
 
 ## To-Do List
 
+- fix JS/TS doc comments in zed
+- back up XDG_DATA_HOME to oak?
+- hibernation?
+- kitten ssh copies kitty's own terminfo to other machines, which cannot clear the scrollback
+- BitWarden finger print
+
 - fix whatever is going on the the btop config
-- source .profile in bashrc?
 - look over fastfetch (it also prints the C locale)
 - a clipboard manager or at least wl-clip-persist
 - find a nice serif/math font that isn't just the typst default
@@ -82,7 +87,9 @@ sudo dotter deploy
 - makepkg config
 - reflector config (Arch)
 
-- nu shell bindings and theme
+- auto generate .global.toml and local template
+
+- better nu prompt character
 
 ### Theme
 
