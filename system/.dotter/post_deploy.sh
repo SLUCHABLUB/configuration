@@ -51,6 +51,22 @@ if systemctl is-active --quiet docker; then
 fi
 {{/if}}
 
+{{#if dotter.packages.hostname}}
+
+{{#if hostname}}
+current_hostname="$(hostnamectl --static hostname)"
+
+if [ "$current_hostname" != "{{hostname}}" ]; then
+	echo "Setting the host name from $current_hostname to {{hostname}}."
+	hostnamectl hostname "{{hostname}}"
+fi
+{{else}}
+echo "No host name is set, so it is left as $(hostnamectl hostname)." >&2
+echo "Set the 'hostname' variable in local.toml." >&2
+{{/if}}
+
+{{/if}}
+
 {{#if dotter.packages.timezone}}
 current_timezone="$(timedatectl show --property=Timezone --value)"
 
