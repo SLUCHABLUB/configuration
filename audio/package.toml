@@ -1,0 +1,11 @@
+[variables.sockets]
+audio = ["$XDG_RUNTIME_DIR/pipewire-0", "$XDG_RUNTIME_DIR/pulse/native"]
+
+[variables.processes]
+audio = ["wireplumber"]
+
+[variables.libraries]
+audio = ["libjack.so.0"]
+
+[variables.files]
+audio = ["/etc/alsa/conf.d/99-pipewire-default.conf"]

@@ -1,4 +1,4 @@
-depends = ["darkman", "spawn", "swaylock"]
+depends = ["audio", "darkman", "spawn", "swaylock"]
 
 [variables.commands]
 niri = [

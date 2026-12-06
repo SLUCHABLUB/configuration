@@ -1,4 +1,4 @@
-depends = ["darkman"]
+depends = ["audio", "darkman"]
 
 [variables.commands]
 waybar = ["waybar", "brightnessctl", "killall", "wpctl"]

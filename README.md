@@ -54,7 +54,16 @@ which pre-deploy checks for by what they install rather than by a package manage
 | `fonts`       | being found by `fc-list`                                   |
 | `portals`     | a `<name>.portal` file in `XDG_DATA_DIRS`                  |
 | `gtk_themes`  | a `themes/<name>` directory in `XDG_DATA_DIRS`             |
+| `libraries`   | being known to the dynamic linker (`ldconfig -p`)          |
+| `files`       | existing, for files with the same path everywhere          |
 | `pam_modules` | being in a PAM module directory (only the system packages) |
+
+What should be running is only warned about, since a fresh install has not started it yet:
+
+| Variable        | Checked by                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------ |
+| `processes`     | `pgrep` finding it (the user's own for the user packages)                                  |
+| `sockets`       | a socket at the path (which may use variables like `$XDG_RUNTIME_DIR`)                     |
 
 ## System Configuration
 
@@ -123,17 +132,14 @@ sudo dotter deploy
 - disallow processes from reading other processes memory (ptrace_scope=2, core dump disable)
 - disc encryption?
 - encrypted swap?
+- fstrim (weekly SSD trimming)
 
 ### Pre migration
 
-- an audio package (PipeWire and WirePlumber, checked by their commands and units)
 - browser extensions
 - fstab validation?
 - general browser setting
 - hibernation?
-- list of enabled services that are started by post-deploy (with a pre-deploy check that the units exist), currently enabled by hand:
-    - system: `bluetooth`, `docker`, `fstrim.timer`, `joycond`, `NetworkManager`, `systemd-oomd`, `systemd-resolved`, `systemd-timesyncd`, `tailscaled` and `waydroid-container`
-    - user: `autoclickerd`, `batsignal`, `darkman`, `pipewire`, `pipewire-pulse`, `wireplumber` and `xdg-user-dirs`
 - makepkg config
 - reflector config (Arch)
 - the root user's configuration (another clone?)
