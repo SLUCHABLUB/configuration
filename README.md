@@ -137,7 +137,6 @@ sudo dotter deploy
 ### Pre migration
 
 - browser extensions
-- fstab validation?
 - general browser setting
 - hibernation?
 - makepkg config

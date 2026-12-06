@@ -56,6 +56,43 @@ has_process() {
     {{/each}}
 {{/if}}
 
+{{#if dotter.packages.fstab}}
+    # A broken fstab can stop the machine from booting, but it is not deployed from here, so it is only warned about.
+    if ! fstab_errors="$(findmnt --verify 2>&1)"
+    then
+        echo "/etc/fstab has errors:" >&2
+        printf '%s\n' "$fstab_errors" >&2
+    fi
+
+    findmnt --list --noheadings --output SOURCE,TARGET |
+        while read -r source target
+        do
+            case "$source" in
+            /dev/loop*) continue ;;
+            /dev/*) ;;
+            *) continue ;;
+            esac
+
+            case "$target" in
+            /run/media/* | /media/*) continue ;;
+            esac
+
+            if ! findmnt --fstab --noheadings --mountpoint "$target" >/dev/null
+            then
+                echo "$target is mounted from $source, but /etc/fstab does not list it" >&2
+            fi
+        done
+
+    swapon --show=NAME --noheadings |
+        while read -r swap
+        do
+            if ! findmnt --fstab --noheadings --types swap --source "$swap" >/dev/null
+            then
+                echo "$swap is used as swap, but /etc/fstab does not list it" >&2
+            fi
+        done
+{{/if}}
+
 if [ "$missing" = true ]
 then
     exit 1
