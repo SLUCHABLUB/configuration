@@ -132,10 +132,9 @@ sudo dotter deploy
 - general browser setting
 - hibernation?
 - list of enabled services that are started by post-deploy (with a pre-deploy check that the units exist), currently enabled by hand:
-    - system: `avahi-daemon` (with nss-mdns), `bluetooth`, `docker`, `fstrim.timer`, `joycond`, `NetworkManager`, `systemd-oomd`, `systemd-resolved`, `systemd-timesyncd`, `tailscaled` and `waydroid-container`
+    - system: `bluetooth`, `docker`, `fstrim.timer`, `joycond`, `NetworkManager`, `systemd-oomd`, `systemd-resolved`, `systemd-timesyncd`, `tailscaled` and `waydroid-container`
     - user: `autoclickerd`, `batsignal`, `darkman`, `pipewire`, `pipewire-pulse`, `wireplumber` and `xdg-user-dirs`
 - makepkg config
-- `nsswitch.conf` with `mdns_minimal` (currently edited by hand)
 - reflector config (Arch)
 - the root user's configuration (another clone?)
 
