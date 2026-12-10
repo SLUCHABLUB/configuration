@@ -1,2 +1,2 @@
 [variables.commands]
-grub = ["grub-mkconfig"]
+grub = ["grub-mkconfig", "filefrag", "findmnt", "swapon"]

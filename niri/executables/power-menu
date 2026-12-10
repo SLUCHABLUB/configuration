@@ -1,0 +1,10 @@
+#!/bin/sh
+
+choice="$(printf '%s\n' Suspend Hibernate Reboot 'Power off' | fuzzel --dmenu --prompt 'Power: ')" || exit 0
+
+case "$choice" in
+Suspend) exec systemctl suspend ;;
+Hibernate) exec systemctl hibernate ;;
+Reboot) exec systemctl reboot ;;
+'Power off') exec systemctl poweroff ;;
+esac

@@ -28,7 +28,11 @@ stale() {
 {{/if}}
 
 {{#if dotter.packages.grub}}
-    if stale /etc/default/grub /boot/grub/grub.cfg; then
+    # The kernel command line also depends on the system, such as where the swap file is, so it is compared as well.
+    expected_command_line="$(. /etc/default/grub && echo "$GRUB_CMDLINE_LINUX")"
+
+    if stale /etc/default/grub /boot/grub/grub.cfg ||
+        ! grep --quiet --fixed-strings -- "$expected_command_line" /boot/grub/grub.cfg; then
         echo "Regenerating the GRUB configuration."
         grub-mkconfig -o /boot/grub/grub.cfg
     fi

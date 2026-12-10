@@ -1,4 +1,4 @@
-depends = ["audio", "darkman", "spawn", "swaylock"]
+depends = ["audio", "darkman", "fuzzel", "spawn", "swaylock"]
 
 [variables.commands]
 niri = [
@@ -8,6 +8,7 @@ niri = [
     "jq",
     "kwalletd6",
     "playerctl",
+    "systemctl",
     "wpctl",
     "/usr/lib/pam_kwallet_init",
     "/usr/lib/polkit-kde-authentication-agent-1",

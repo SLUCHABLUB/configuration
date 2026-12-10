@@ -133,12 +133,12 @@ sudo dotter deploy
 - disc encryption?
 - encrypted swap?
 - fstrim (weekly SSD trimming)
+- caligua
 
 ### Pre migration
 
 - browser extensions
 - general browser setting
-- hibernation?
 - makepkg config
 - reflector config (Arch)
 - the root user's configuration (another clone?)

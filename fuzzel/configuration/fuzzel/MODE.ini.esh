@@ -4,7 +4,6 @@ colour() {
 }
 -%>
 font=JetBrainsMono Nerd Font
-hide-before-typing=yes
 minimal-lines=yes
 launch-prefix=spawn
 

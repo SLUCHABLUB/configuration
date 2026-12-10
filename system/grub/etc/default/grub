@@ -9,6 +9,14 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 # Note that these are machine specific.
 GRUB_CMDLINE_LINUX="zswap.enabled=0 rootfstype=ext4"
 
+hibernation_swap_file="$(swapon --show=NAME,TYPE --noheadings --raw | sed -n 's/^\([^ ]*\) file$/\1/p' | head -n 1)"
+
+if [ -n "$hibernation_swap_file" ]; then
+    hibernation_uuid="$(findmnt --noheadings --output UUID --target "$hibernation_swap_file")"
+    hibernation_offset="$(filefrag -v "$hibernation_swap_file" | sed -n 's/^ *0: *0\.\. *[0-9]*: *\([0-9]*\)\.\..*$/\1/p')"
+    GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX resume=UUID=$hibernation_uuid resume_offset=$hibernation_offset"
+fi
+
 # Preload partition table formats to ensure they're loaded.
 GRUB_PRELOAD_MODULES="part_gpt part_msdos"
 

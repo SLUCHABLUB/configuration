@@ -1,6 +1,6 @@
 binds {
     Mod+Return repeat=false { spawn "spawn" "terminal"; }
-    Mod+Space  repeat=false { spawn-sh "killall fuzzel || fuzzel"; }
+    Mod+Space  repeat=false { spawn-sh "killall fuzzel || fuzzel --hide-before-typing"; }
 
     Mod+B repeat=false { spawn "spawn" "browse"; }
     Mod+D repeat=false { spawn-sh "darkman toggle"; }
@@ -18,8 +18,8 @@ binds {
 
     Mod+Alt+F repeat=false { toggle-windowed-fullscreen; }
 
-    // Shift in order to not accidentally press.
-    Mod+Shift+S repeat=false { spawn-sh "systemctl suspend"; }
+    Mod+P repeat=false { spawn "power-menu"; }
+    XF86PowerOff repeat=false { spawn "power-menu"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }

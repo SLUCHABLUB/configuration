@@ -26,6 +26,8 @@ words = [
     "bluetui",
     "brightnessctl",
     "btop",
+    "busybox",
+    "caligua",
     "ccache",
     "chromaprint",
     "chsh",
@@ -41,6 +43,7 @@ words = [
     "esh",
     "eza",
     "fastfetch",
+    "filefrag",
     "findmnt",
     "fontconfig",
     "fprintd",
@@ -97,6 +100,7 @@ words = [
     "picard",
     "pipewire",
     "playerctl",
+    "poweroff",
     "prismlauncher",
     "ptrace",
     "pwfeedback",
@@ -143,10 +147,12 @@ words = [
     "zswap",
     # Hardware
     "backlight",
+    "EFI",
     # System files and concepts
     "hardlinks",
     "mirrorlist",
     "tunables",
+    "vconsole",
     "zoneinfo",
 ]
 
