@@ -77,6 +77,7 @@ words = [
     "libjack",
     "libpam",
     "libre",
+    "librewolf",
     "libxkbcommon",
     "loadkeys",
     "logind",
@@ -345,6 +346,15 @@ extra_words = ["SCRIPTDIR"]
 [[overrides]]
 paths = ["starship/**"]
 extra_words = ["pipestatus"]
+
+[[overrides]]
+paths = ["librewolf/**"]
+extra_words = [
+    "Libertinus",
+    "Noto",
+]
+# Preference names, which are defined by the browser.
+extra_ignore_patterns = ['pref\("[^"]*"']
 
 [[overrides]]
 paths = ["makepkg/**"]

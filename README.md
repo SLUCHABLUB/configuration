@@ -137,8 +137,6 @@ sudo dotter deploy
 
 ### Pre migration
 
-- browser extensions
-- general browser setting
 - the root user's configuration (another clone?)
 
 ### Theme
@@ -177,7 +175,6 @@ blocked on the big theme refactor:
 - modprobe config
 - quickshell
 - switch shell
-- switch to LibreWolf
 - sysctl config
 - zram
 

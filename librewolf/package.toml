@@ -1,0 +1,5 @@
+[variables.commands]
+librewolf = ["librewolf"]
+
+[variables.fonts]
+librewolf = ["Noto Sans", "Libertinus Serif", "Libertinus Math", "JetBrainsMono Nerd Font Mono"]

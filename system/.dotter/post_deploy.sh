@@ -75,6 +75,18 @@ stale() {
     fi
 {{/if}}
 
+{{#if dotter.packages.librewolf}}
+    # This is the path used by the Arch package.
+    bundled_policies=/usr/lib/librewolf/distribution/policies.json
+    local_policies=/etc/librewolf/policies/local.json
+    merged_policies=/etc/librewolf/policies/policies.json
+
+    if stale "$bundled_policies" "$merged_policies" || stale "$local_policies" "$merged_policies"; then
+        echo "Merging LibreWolf's policies with the local ones."
+        jq --slurp '.[0] * .[1]' "$bundled_policies" "$local_policies" > "$merged_policies"
+    fi
+{{/if}}
+
 {{#if dotter.packages.users}}
     # Creates the account, with its home directory, if it does not exist yet.
     create_account() {
@@ -182,4 +194,3 @@ stale() {
         check_password "{{account}}"
     {{/each}}
 {{/if}}
-
