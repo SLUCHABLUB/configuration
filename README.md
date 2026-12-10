@@ -139,7 +139,6 @@ sudo dotter deploy
 
 - browser extensions
 - general browser setting
-- makepkg config
 - reflector config (Arch)
 - the root user's configuration (another clone?)
 

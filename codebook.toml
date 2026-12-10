@@ -90,6 +90,7 @@ words = [
     "mktemp",
     "mpv",
     "niri",
+    "nproc",
     "nss",
     "nsswitch",
     "nuon",
@@ -344,6 +345,18 @@ extra_words = ["SCRIPTDIR"]
 [[overrides]]
 paths = ["starship/**"]
 extra_words = ["pipestatus"]
+
+[[overrides]]
+paths = ["makepkg/**"]
+# Variables that makepkg reads.
+extra_words = [
+    "CFLAGS",
+    "CXXFLAGS",
+    "FCFLAGS",
+    "FFLAGS",
+    "MAKEFLAGS",
+    "RUSTFLAGS",
+]
 
 [[overrides]]
 paths = ["system/grub/**"]
