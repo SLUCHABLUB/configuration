@@ -139,7 +139,6 @@ sudo dotter deploy
 
 - browser extensions
 - general browser setting
-- reflector config (Arch)
 - the root user's configuration (another clone?)
 
 ### Theme
