@@ -1,5 +1,6 @@
 alias ..='cd ..'
 alias cat='bat --paging=never'
+alias cdtmp='cd "$(mktemp -d)"'
 alias du='dust'
 alias fetch='fastfetch'
 alias icat='kitten icat'
