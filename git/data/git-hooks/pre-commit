@@ -79,7 +79,25 @@ is_shell_script() {
         ;;
     esac
 
-    head -n 1 -- "$file" | grep --quiet --extended-regexp '^#!\s*\S*/(env\s+)?(ba|da|k)?sh(\s|$)'
+    # read fails on a first line without a newline, but still reads it.
+    IFS= read -r first_line < "$file" || true
+
+    case "$first_line" in
+    '#!'*) ;;
+    *) return 1 ;;
+    esac
+
+    read -r interpreter arguments <<< "${first_line#'#!'}"
+
+    if [ "$(basename "$interpreter")" = env ]
+    then
+        interpreter="${arguments%% *}"
+    fi
+
+    case "$(basename "$interpreter")" in
+    sh | bash | dash | ksh) return 0 ;;
+    *) return 1 ;;
+    esac
 }
 
 if should_run shellcheck

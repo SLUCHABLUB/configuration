@@ -101,9 +101,9 @@ is_machine_package() {
 }
 
 packages="$(
-    find . -mindepth 2 -maxdepth 2 -name package.toml |
-        sed 's|^\./||; s|/package\.toml$||' |
-        LC_ALL=C sort
+    for package_file in */package.toml; do
+        dirname "$package_file"
+    done | LC_ALL=C sort
 )"
 
 {

@@ -19,7 +19,12 @@ missing=false
     # The login command is a known command that links PAM.
     login_command="$(command -v login)"
     # You might have multiple PAM sos installed but this is the canonical one.
-    pam_library="$(ldd "$login_command" 2>/dev/null | sed -n 's/^.*libpam\.so\.[0-9]* => \(.*\) (.*$/\1/p')"
+    pam_library="$(ldd "$login_command" 2>/dev/null |
+        while read -r name arrow path address; do
+            case "$name" in
+            libpam.so.*) echo "$path" ;;
+            esac
+        done)"
     pam_module_directory="$(dirname "$pam_library")/security"
 
     if [ -z "$pam_library" ]

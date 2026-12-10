@@ -9,11 +9,19 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 # Note that these are machine specific.
 GRUB_CMDLINE_LINUX="zswap.enabled=0 rootfstype=ext4"
 
-hibernation_swap_file="$(swapon --show=NAME,TYPE --noheadings --raw | sed -n 's/^\([^ ]*\) file$/\1/p' | head -n 1)"
+hibernation_swap_file="$(swapon --show=NAME,TYPE --noheadings --raw |
+    while read -r name type; do
+        if [ "$type" = file ]; then
+            echo "$name"
+            break
+        fi
+    done)"
 
 if [ -n "$hibernation_swap_file" ]; then
     hibernation_uuid="$(findmnt --noheadings --output UUID --target "$hibernation_swap_file")"
-    hibernation_offset="$(filefrag -v "$hibernation_swap_file" | sed -n 's/^ *0: *0\.\. *[0-9]*: *\([0-9]*\)\.\..*$/\1/p')"
+    # filefrag runs its numbers together with .. and :, and only sometimes pads them with spaces.
+    hibernation_offset="$(filefrag -v "$hibernation_swap_file" | grep '^ *0:' | tr '.:' '  ' |
+        { read -r extent logical_start logical_end physical_start rest; echo "$physical_start"; })"
     GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX resume=UUID=$hibernation_uuid resume_offset=$hibernation_offset"
 fi
 

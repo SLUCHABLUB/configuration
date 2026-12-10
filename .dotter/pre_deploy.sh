@@ -70,7 +70,7 @@ has_data() (
 
 {{#if libraries}}
     # The libraries that the dynamic linker knows about, one name per line.
-    known_libraries="$(ldconfig -p | sed -n 's/^[[:space:]]*\([^ ]*\) .*$/\1/p')"
+    known_libraries="$(ldconfig -p | while read -r name rest; do echo "$name"; done)"
 
     {{#each libraries as |names package|}}
         {{#each names as |library|}}

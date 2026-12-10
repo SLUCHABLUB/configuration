@@ -23,4 +23,3 @@
         printf '\tE3=\\E[3J,\n'
     } | tic -x -o "${XDG_DATA_HOME:-$HOME/.local/share}/terminfo" /dev/stdin
 {{/if}}
-
