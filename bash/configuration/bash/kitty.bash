@@ -7,7 +7,7 @@ set_kitty_variable() {
 
     if [ $# -ge 2 ]
     then
-        printf '\e]1337;SetUserVar=%s=%s\a' "$1" "$(printf '%s' "$2" | base64 --wrap=0)"
+        printf '\e]1337;SetUserVar=%s=%s\a' "$1" "$(printf '%s' "$2" | base64 | tr -d '\n')"
     else
         printf '\e]1337;SetUserVar=%s\a' "$1"
     fi
