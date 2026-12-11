@@ -2,23 +2,10 @@
     name = Nelli Skogman
     email = nelli.skogman@gmail.com
 
-[core]
-    pager = delta
-
-[interactive]
-    diffFilter = delta --color-only
-
-[delta]
-    hyperlinks = true
-    line-numbers = true
-    navigate = true
-
-    hunk-header-style = omit
-    paging = never
-
 [include]
     path = paths.gitconfig
-    path = delta-theme.gitconfig
+    # Git skips included files that do not exist.
+    path = delta.gitconfig
 
 [merge]
     conflictStyle = zdiff3

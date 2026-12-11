@@ -1,0 +1,4 @@
+depends = ["bat", "darkman"]
+
+[variables.commands]
+delta = ["delta"]
