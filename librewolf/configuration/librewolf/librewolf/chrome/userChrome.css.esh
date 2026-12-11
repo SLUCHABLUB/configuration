@@ -10,7 +10,7 @@ tilia_colours() {
 
 # Sets a LibreWolf variable to a Tilia colour.
 variable() {
-    printf '--%s: var(--tilia-%s) !important;' "$1" "$2"
+    printf -- '--%s: var(--tilia-%s) !important;' "$1" "$2"
 }
 
 indent() {
