@@ -350,11 +350,21 @@ extra_words = ["pipestatus"]
 [[overrides]]
 paths = ["librewolf/**"]
 extra_words = [
+    "buttonbox",
     "Libertinus",
+    "menuactive",
+    "multiselected",
     "Noto",
+    "oklab",
+    "toolbarspring",
+    "urlbar",
 ]
-# Preference names, which are defined by the browser.
-extra_ignore_patterns = ['pref\("[^"]*"']
+extra_ignore_patterns = [
+    # Preference names, which are defined by the browser.
+    'pref\("[^"]*"',
+    # The browser's style variables, listed with the colours they are set to.
+    '<% variable +[a-z-]+ +[a-z-]+ *%>',
+]
 
 [[overrides]]
 paths = ["makepkg/**"]

@@ -23,3 +23,18 @@
         printf '\tE3=\\E[3J,\n'
     } | tic -x -o "${XDG_DATA_HOME:-$HOME/.local/share}/terminfo" /dev/stdin
 {{/if}}
+
+{{#if dotter.packages.librewolf}}
+    # The interface's style has to be in each profile's chrome directory, and profiles have random names,
+    # so every profile links to the shared one.
+    for profile in "${XDG_CONFIG_HOME:-$HOME/.config}"/librewolf/librewolf/*/
+    do
+        if [ -e "$profile/prefs.js" ] && [ ! -e "$profile/chrome" ]
+        then
+            ln -s ../chrome "$profile/chrome"
+        elif [ -e "$profile/prefs.js" ] && [ ! -L "$profile/chrome" ]
+        then
+            echo "$profile/chrome already exists, so it is left alone" >&2
+        fi
+    done
+{{/if}}

@@ -1,0 +1,121 @@
+<%
+# Prints the Tilia colours of a mode as CSS variables.
+tilia_colours() {
+    for name in primary-background secondary-background tertiary-background \
+        hover selection border disabled unimportant text red yellow green purple
+    do
+        printf '    --tilia-%s: %s;\n' "$name" "$(tilia get-colour --mode "$1" "$name")"
+    done
+}
+
+# Sets a LibreWolf variable to a Tilia colour.
+variable() {
+    printf '--%s: var(--tilia-%s) !important;' "$1" "$2"
+}
+
+indent() {
+    sed 's/^/    /'
+}
+-%>
+/* Tilia colours for the LibreWolf chrome. */
+
+:root {
+<% tilia_colours light -%>
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+<% tilia_colours dark | indent -%>
+    }
+}
+
+:root {
+    /* Hovering on backgrounds other than the primary one is halfway between the background and selection. */
+    --tilia-secondary-hover: color-mix(in oklab, var(--tilia-secondary-background), var(--tilia-selection));
+    --tilia-tertiary-hover: color-mix(in oklab, var(--tilia-tertiary-background), var(--tilia-selection));
+}
+
+:root {
+    /* Window */
+    <% variable toolbox-background-color          primary-background %>
+    <% variable toolbox-background-color-inactive primary-background %>
+    <% variable toolbox-text-color                text               %>
+    <% variable toolbox-text-color-inactive       unimportant        %>
+    <% variable toolbar-background-color          primary-background %>
+    <% variable toolbar-text-color                text               %>
+    <% variable tabpanel-background-color         primary-background %>
+    <% variable chrome-content-separator-color    border             %>
+    <% variable toolbarseparator-color            border             %>
+
+    /* Toolbar Buttons */
+    <% variable toolbarbutton-icon-fill               text      %>
+    <% variable toolbarbutton-icon-fill-attention     purple    %>
+    <% variable toolbarbutton-background-color-hover  hover     %>
+    <% variable toolbarbutton-background-color-active selection %>
+
+    /* Accent */
+    <% variable focus-outline-color  purple %>
+    <% variable color-accent-primary purple %>
+
+    /* Tabs */
+    <% variable tab-text-color                unimportant          %>
+    <% variable tab-text-color-hover          text                 %>
+    <% variable tab-text-color-selected       text                 %>
+    <% variable tab-background-color-hover    hover                %>
+    <% variable tab-background-color-selected secondary-background %>
+    <% variable tab-icon-fill-loading         purple               %>
+
+    /* The address bar */
+    <% variable toolbar-field-background-color       secondary-background %>
+    <% variable toolbar-field-text-color             text                 %>
+    <% variable toolbar-field-border-color           border               %>
+    <% variable toolbar-field-background-color-focus secondary-background %>
+    <% variable toolbar-field-text-color-focus       text                 %>
+    <% variable toolbar-field-border-color-focus     purple               %>
+    <% variable lwt-toolbar-field-highlight          selection            %>
+    <% variable lwt-toolbar-field-highlight-text     text                 %>
+
+    /* The Address Bar's Suggestions */
+    <% variable urlbarview-background-color-selected selection %>
+    <% variable urlbarview-text-color-selected       text      %>
+
+    /* Popups */
+    <% variable panel-background-color tertiary-background %>
+    <% variable panel-text-color       text                %>
+    <% variable panel-border-color     border              %>
+    <% variable panel-separator-color  border              %>
+
+    /* Sidebar */
+    <% variable sidebar-background-color secondary-background %>
+    <% variable sidebar-text-color       text                 %>
+    <% variable sidebar-border-color     border               %>
+}
+
+:is(menu, menuitem)[_moz-menuactive]:not([disabled]) {
+    background-color: var(--tilia-tertiary-hover) !important;
+    color: var(--tilia-text) !important;
+}
+
+.tab-background {
+    border: 2px solid transparent !important;
+    border-radius: 6px !important;
+}
+
+.tab-background:is([selected], [multiselected]) {
+    border-color: var(--tilia-purple) !important;
+}
+
+#urlbar-background {
+    border-width: 2px !important;
+    border-radius: 6px !important;
+}
+
+#nav-bar toolbarspring {
+    display: none !important;
+}
+
+#stop-reload-button,
+#fire-button,
+.titlebar-buttonbox-container {
+    display: none !important;
+}
