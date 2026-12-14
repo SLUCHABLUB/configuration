@@ -106,14 +106,12 @@ sudo dotter deploy
 - a clipboard manager or at least wl-clip-persist
 - a console font (of jetbrains mono)
 - a keyboard layout (console && Wayland)
-- back up XDG_DATA_HOME to oak?
 - Bitwarden: unlock with only a fingerprint after the app starts (Linux requires the master password or PIN first)
 - find a nice serif/math font that isn't just the typst default
 - fix whatever is going on the the btop config
 - kitten ssh copies kitty's own terminfo to other machines, which cannot clear the scrollback
 - look over fastfetch (it also prints the C locale)
 - picard (with chromaprint)
-- network manager with LU vpn and eduroam (passwords not committed)
 - auto clicker configuration
 - bacon
 - bluetui?
@@ -124,19 +122,21 @@ sudo dotter deploy
 - kdenlive
 - ksudoku
 - mpv
-- nicotine+
 - reaper
 - steam?
-- tailscale?
 - yetris?
-- disallow processes from reading other processes memory (ptrace_scope=2, core dump disable)
-- disc encryption?
-- encrypted swap?
 - fstrim (weekly SSD trimming)
 - caligua
 
 ### Pre migration
 
+- back up XDG_DATA_HOME to oak?
+- network manager with LU vpn and eduroam (passwords not committed)
+- nicotine+
+- tailscale?
+- disallow processes from reading other processes memory (ptrace_scope=2, core dump disable)
+- disc encryption?
+- encrypted swap?
 - the root user's configuration (another clone?)
 
 ### Theme
