@@ -8,6 +8,9 @@ include "window-rules.kdl"
 input {
     focus-follows-mouse
 
+    // Niri otherwise suspends on the power key.
+    disable-power-key-handling
+
     keyboard {
         xkb {
             layout "se"
