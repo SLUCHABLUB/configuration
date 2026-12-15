@@ -20,12 +20,14 @@ Building generates the templates' outputs and dotter's configuration, including 
 ./build
 ```
 
-Dotter needs a `local.toml` that selects the packages for this machine.
-The template lists every package, so copy it and remove the ones this machine should not have:
+Dotter needs a `local.toml` that selects the packages for this machine. The template lists every package, so copy it and remove the ones this machine should not have:
+
 ```sh
 cp .dotter/local.toml.template .dotter/local.toml
 edit .dotter/local.toml
 ```
+
+Then deploy with:
 
 ```sh
 dotter deploy
@@ -33,50 +35,27 @@ dotter deploy
 
 ### Packages
 
-A package is a directory with a `package.toml`, and its files are deployed by where they are in it (see `generate-dotter-configuration`):
+The configuration is broken up into "packages". These will in the future be replaced with real packages.
 
-| In the package   | Deployed to         |
-| ---------------- | ------------------- |
-| `configuration/` | `XDG_CONFIG_HOME`   |
-| `data/`          | `XDG_DATA_HOME`     |
-| `executables/`   | `XDG_BIN_HOME`      |
-| `home/`          | `~`                 |
+The `package.toml` holds some extra setting for each package, such as `depends`, `variables`, and `machine` for a package that is machine-specific.
 
-The `package.toml` holds the package's dotter settings that its files cannot say, such as `depends` and `variables`,
-and `machine = true` for a package that belongs to a single machine.
+A package lists what it needs from the system in these variables which are checked by pre-deploy:
 
-A package lists what it needs from the system under its own name in these variables,
-which pre-deploy checks for by what they install rather than by a package manager's package names:
-
-| Variable      | Checked by                                                 |
-| ------------- | ---------------------------------------------------------- |
-| `commands`    | being executable                                           |
-| `fonts`       | being found by `fc-list`                                   |
-| `portals`     | a `<name>.portal` file in `XDG_DATA_DIRS`                  |
-| `gtk_themes`  | a `themes/<name>` directory in `XDG_DATA_DIRS`             |
-| `libraries`   | being known to the dynamic linker (`ldconfig -p`)          |
-| `files`       | existing, for files with the same path everywhere          |
-| `pam_modules` | being in a PAM module directory (only the system packages) |
-
-What should be running is only warned about, since a fresh install has not started it yet:
-
-| Variable        | Checked by                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------ |
-| `processes`     | `pgrep` finding it (the user's own for the user packages)                                  |
-| `sockets`       | a socket at the path (which may use variables like `$XDG_RUNTIME_DIR`)                     |
+| Variable      | Checked by                                                             |
+| ------------- | ---------------------------------------------------------------------- |
+| `commands`    | being executable                                                       |
+| `fonts`       | being found by `fc-list`                                               |
+| `portals`     | a `<name>.portal` file in `XDG_DATA_DIRS`                              |
+| `gtk_themes`  | a `themes/<name>` directory in `XDG_DATA_DIRS`                         |
+| `libraries`   | being known to the dynamic linker (`ldconfig -p`)                      |
+| `files`       | existing, for files with the same path everywhere                      |
+| `pam_modules` | being in a PAM module directory (only the system packages)             |
+| `processes`   | `pgrep` finding it (the user's own for the user packages)              |
+| `sockets`     | a socket at the path (which may use variables like `$XDG_RUNTIME_DIR`) |
 
 ## System Configuration
 
-The system packages live in the `system` directory, which has its own dotter configuration. They are deployed from a separate clone owned by root, so `/etc` never links into a user's home directory.
-Their packages work like the user packages, except that every file is deployed to the same path under `/`.
-
-```
-GitHub                       origin
-  |  clone as user
-~/.../configuration          for editing
-  |  pull as root
-/.../configuration           what /etc actually links to
-```
+The system configuration lives in the `system` directory, which has its own dotter configuration. It is deployed from a separate clone owned by root, so `/etc` never links to user owned files.
 
 | Repository            | Creation                  | Role      |
 | --------------------- | ------------------------- | --------- |
