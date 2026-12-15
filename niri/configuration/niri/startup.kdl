@@ -5,7 +5,3 @@ spawn-at-startup "spawn" "waybar"
 
 spawn-at-startup "spawn" "/usr/lib/pam_kwallet_init"
 spawn-at-startup "spawn" "/usr/lib/polkit-kde-authentication-agent-1"
-
-// Fix the portals (copied from the Arch Wiki).
-spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri"

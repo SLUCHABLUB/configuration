@@ -4,7 +4,6 @@ depends = ["audio", "darkman", "fuzzel", "spawn", "swaylock"]
 niri = [
     "niri",
     "brightnessctl",
-    "dbus-update-activation-environment",
     "jq",
     "kwalletd6",
     "playerctl",
