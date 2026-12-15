@@ -10,6 +10,16 @@ alias ls='eza'
 alias open='xdg-open'
 alias rg='rg -S'
 
+# If niri is not run with --session, it will not start D-Bus and then e.g. idle inhibition will break.
+niri() {
+    if [ $# -eq 0 ] && [ -z "${NIRI_SOCKET-}" ]
+    then
+        command niri --session
+    else
+        command niri "$@"
+    fi
+}
+
 # Evil aliases
 
 alias la='ls -A'
