@@ -54,7 +54,7 @@ then
     export RUSTDOCFLAGS="-D warnings"
 
     should_run fmt  && cargo +nightly fmt    --all       --check
-    should_run lint && cargo          clippy --workspace -- --deny warnings
+    should_run lint && cargo          clippy --workspace --all-targets -- --deny warnings
     should_run test && cargo          test   --workspace
     should_run doc  && cargo          doc    --workspace
 fi
