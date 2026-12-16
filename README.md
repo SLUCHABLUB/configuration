@@ -106,6 +106,7 @@ sudo dotter deploy
 - yetris?
 - fstrim (weekly SSD trimming)
 - caligua
+- share clipboard on tailnet
 
 ### Pre migration
 

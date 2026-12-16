@@ -123,6 +123,7 @@ words = [
     "swayidle",
     "swaylock",
     "systemctl",
+    "tailnet",
     "tailscale",
     "tailscaled",
     "terminfo",
