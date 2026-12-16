@@ -112,10 +112,8 @@ sudo dotter deploy
 - back up XDG_DATA_HOME to oak?
 - network manager with LU vpn and eduroam (passwords not committed)
 - nicotine+
-- tailscale?
 - disallow processes from reading other processes memory (ptrace_scope=2, core dump disable)
 - disc encryption?
-- encrypted swap?
 - the root user's configuration (another clone?)
 
 ### Theme
@@ -155,7 +153,6 @@ blocked on the big theme refactor:
 - quickshell
 - switch shell
 - sysctl config
-- zram
 
 ## External Content
 
