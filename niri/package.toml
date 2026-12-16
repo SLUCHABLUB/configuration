@@ -3,6 +3,7 @@ depends = ["audio", "darkman", "fuzzel", "spawn", "swaylock"]
 [variables.commands]
 niri = [
     "niri",
+    "niri-session",
     "brightnessctl",
     "jq",
     "kwalletd6",
