@@ -4,7 +4,7 @@ GRUB_DEFAULT=0
 GRUB_TIMEOUT=5
 GRUB_TIMEOUT_STYLE=menu
 
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+GRUB_CMDLINE_LINUX_DEFAULT="efi_pstore.pstore_disable=0"
 
 # Note that these are machine specific.
 GRUB_CMDLINE_LINUX="zswap.enabled=0 rootfstype=ext4"

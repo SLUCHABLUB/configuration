@@ -98,6 +98,14 @@ has_process() {
         done
 {{/if}}
 
+{{#if (and dotter.packages.grub dotter.packages.systemd)}}
+    # The boot enables EFI pstore.
+    if ! systemctl is-enabled --quiet systemd-pstore
+    then
+        echo "grub saves kernel crashes in EFI variables, but systemd-pstore, which moves them to /var/lib/systemd/pstore, is not enabled" >&2
+    fi
+{{/if}}
+
 if [ "$missing" = true ]
 then
     exit 1

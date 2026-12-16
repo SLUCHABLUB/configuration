@@ -104,6 +104,7 @@ words = [
     "playerctl",
     "poweroff",
     "prismlauncher",
+    "pstore",
     "ptrace",
     "pwfeedback",
     "quickshell",
