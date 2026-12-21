@@ -130,6 +130,7 @@ sudo dotter deploy
     - kwalletmanager
 - prismlauncher
 - audacity
+- Zed buttons in popups look weird.
 
 - better nu prompt character
 - fix JS/TS doc comments in zed
