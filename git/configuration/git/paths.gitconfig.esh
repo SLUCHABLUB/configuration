@@ -1,2 +1,9 @@
-[core]
-    hooksPath = <%= "${XDG_DATA_HOME:-$HOME/.local/share}" %>/git-hooks
+<% hooks="${XDG_DATA_HOME:-$HOME/.local/share}/git-hooks" -%>
+
+[hook "check-commit"]
+    event = pre-commit
+    command = <%= "$hooks" %>/pre-commit
+
+[hook "reject-unfinished-commits"]
+    event = pre-push
+    command = <%= "$hooks" %>/pre-push

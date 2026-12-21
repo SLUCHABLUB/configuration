@@ -122,11 +122,3 @@ if should_run codebook
 then
     codebook-lsp lint -su .
 fi
-
-local_hook="$(git rev-parse --git-dir)/hooks/pre-commit"
-
-# Not `exec`, since that would skip restoring the stash when exiting.
-if [ -x "$local_hook" ] && should_run local
-then
-    "$local_hook" "$@"
-fi
