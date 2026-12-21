@@ -43,6 +43,11 @@ stale() {
     udevadm control --reload
 {{/if}}
 
+{{#if dotter.packages.sysctl}}
+    echo "Applying kernel parameters."
+    sysctl --quiet --system
+{{/if}}
+
 {{#if dotter.packages.docker}}
     if systemctl is-active --quiet docker; then
         echo "Restarting docker."

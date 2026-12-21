@@ -158,6 +158,7 @@ words = [
     "mirrorlist",
     "tunables",
     "vconsole",
+    "yama",
     "zoneinfo",
 ]
 
@@ -490,3 +491,8 @@ extra_ignore_patterns = [
     '\w+::\w+', # Actions
     '"context":\s*"[^"]*"', # Contexts
 ]
+
+# The names of downloaded music libraries.
+[[overrides]]
+paths = ["willow/data-backup.rsync"]
+extra_ignore_patterns = ['^#   [a-z]+: .*$']
