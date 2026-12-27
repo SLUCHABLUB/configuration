@@ -162,6 +162,7 @@ words = [
     "vconsole",
     "yama",
     "zoneinfo",
+    "wip",
 ]
 
 ignore_paths = [

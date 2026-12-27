@@ -107,13 +107,14 @@ sudo dotter deploy
 - fstrim (weekly SSD trimming)
 - caligua
 - share clipboard on tailnet
+- prepare message git hook 'Initial commit' on first commit
+- prepare message git hook Add TODO/WIP if commit contains some specific TODO marker
 
 ### Pre migration
 
 - back up XDG_DATA_HOME to oak?
 - network manager with LU vpn and eduroam (passwords not committed)
 - nicotine+
-- disallow processes from reading other processes memory (ptrace_scope=2, core dump disable)
 - disc encryption?
 - the root user's configuration (another clone?)
 
