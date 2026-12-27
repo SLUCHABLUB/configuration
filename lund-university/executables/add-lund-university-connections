@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+
+# Adds Lund University's eduroam and VPN to NetworkManager, asking for the account and its passwords.
+# NetworkManager stores the passwords in files only root can read, so they cannot be kept in this repository.
+
+set -euo pipefail
+
+certificate="${XDG_DATA_HOME:-$HOME/.local/share}/lund-university/radius-ca.pem"
+vpn_name="Lund University VPN"
+
+has_connection() {
+    grep --quiet --line-regexp --fixed-strings "$1" <<< "$(nmcli --get-values NAME connection show)"
+}
+
+# NetworkManager separates the settings and secrets of a VPN with commas, so commas and backslashes in them are escaped.
+escape() {
+    printf '%s' "$1" | sed 's/[\\,]/\\&/g'
+}
+
+# Joins the VPN settings or secrets given as arguments into the comma separated list NetworkManager reads.
+join_vpn_values() {
+    local IFS=,
+    printf '%s' "$*"
+}
+
+read -r -p "StiL-ID: " account
+read -r -s -p "Password: " password
+echo
+
+if has_connection eduroam
+then
+    echo "eduroam already exists"
+else
+    nmcli connection add \
+        type wifi \
+        con-name eduroam \
+        ssid eduroam \
+        connection.permissions "user:$USER" \
+        wifi-sec.key-mgmt wpa-eap \
+        802-1x.eap peap \
+        802-1x.phase2-auth mschapv2 \
+        802-1x.identity "$account" \
+        802-1x.password "$password" \
+        802-1x.ca-cert "$certificate" \
+        802-1x.altsubject-matches DNS:radius.lu.se
+fi
+
+if has_connection "$vpn_name"
+then
+    echo "$vpn_name already exists"
+else
+    read -r -s -p "VPN pre-shared key: " pre_shared_key
+    echo
+
+    settings=(
+        "gateway=vpn.lu.se"
+        "user=$(escape "$account")"
+        "user-auth-type=password"
+        "password-flags=0"
+        "ipsec-enabled=yes"
+        "machine-auth-type=psk"
+        "ipsec-psk-flags=0"
+        'ipsec-ike=aes256-sha1-modp3072\,aes256-sha1-modp2048'
+        'ipsec-esp=aes256-sha1\,aes128-sha1\,3des-sha1'
+        "ipsec-pfs=no"
+    )
+
+    secrets=(
+        "password=$(escape "$password")"
+        "ipsec-psk=$(escape "$pre_shared_key")"
+    )
+
+    nmcli connection add \
+        type vpn \
+        con-name "$vpn_name" \
+        vpn-type l2tp \
+        vpn.data "$(join_vpn_values "${settings[@]}")" \
+        vpn.secrets "$(join_vpn_values "${secrets[@]}")"
+fi

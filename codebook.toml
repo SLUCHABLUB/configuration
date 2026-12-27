@@ -93,6 +93,7 @@ words = [
     "mktemp",
     "mpv",
     "niri",
+    "nmcli",
     "nproc",
     "nss",
     "nsswitch",
@@ -169,6 +170,8 @@ ignore_paths = [
     # Lists words on purpose.
     "codebook.toml",
     "**/LICENSE",
+    # Certificates are encoded data.
+    "**/*.pem",
     # Lists misspellings on purpose.
     "codebook/configuration/codebook/codebook.toml",
     # Generated and rewritten by btop.
@@ -499,3 +502,11 @@ extra_ignore_patterns = [
 [[overrides]]
 paths = ["willow/data-backup.rsync"]
 extra_ignore_patterns = ['^#   [a-z]+: .*$']
+
+[[overrides]]
+paths = ["lund-university/executables/*"]
+extra_ignore_patterns = [
+    'StiL', # The university's name for its accounts.
+    '^ {8}[\w.-]+ .*$', # NetworkManager's setting names and values.
+    '''^ {8}["'][\w-]+=.*$''', # The VPN's setting names and values.
+]
