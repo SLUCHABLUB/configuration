@@ -1,5 +1,5 @@
-# sudo Defaults.
 Defaults!/usr/bin/visudo env_keep += "SUDO_EDITOR EDITOR VISUAL"
+Defaults!sudoedit env_keep += "XDG_CONFIG_HOME"
 Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/bin"
 
 Defaults pwfeedback

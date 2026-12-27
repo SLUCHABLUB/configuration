@@ -15,6 +15,18 @@ missing=false
     {{/each}}
 {{/if}}
 
+{{#if fonts}}
+    {{#each fonts as |names package|}}
+        {{#each names as |font|}}
+            if [ -z "$(fc-list ":family={{font}}" family)" ]
+            then
+                echo "{{package}} needs the font {{font}}, which is not installed" >&2
+                missing=true
+            fi
+        {{/each}}
+    {{/each}}
+{{/if}}
+
 {{#if pam_modules}}
     # The login command is a known command that links PAM.
     login_command="$(command -v login)"

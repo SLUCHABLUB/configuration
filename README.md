@@ -113,10 +113,8 @@ sudo dotter deploy
 ### Pre migration
 
 - back up XDG_DATA_HOME to oak?
-- network manager with LU vpn and eduroam (passwords not committed)
 - nicotine+
 - disc encryption?
-- the root user's configuration (another clone?)
 
 ### Theme
 

@@ -121,6 +121,7 @@ words = [
     "shuf",
     "starship",
     "subshell",
+    "sudoedit",
     "swapon",
     "swaybg",
     "swayidle",
@@ -261,7 +262,7 @@ paths = ["fuzzel/**"]
 extra_ignore_patterns = ['^\[colors\]$']
 
 [[overrides]]
-paths = ["fonts/**"]
+paths = ["system/fonts/**"]
 extra_words = [
     "Libertinus",
     "Noto",
@@ -342,6 +343,7 @@ extra_words = [
     "GNUPGHOME",
     "GOPATH",
     "HISTFILE",
+    "KUBECONFIG",
     "MANPAGER",
     "MANROFFOPT",
     "roff",
@@ -377,7 +379,7 @@ extra_ignore_patterns = [
 ]
 
 [[overrides]]
-paths = ["makepkg/**"]
+paths = ["system/makepkg/**"]
 # Variables that makepkg reads.
 extra_words = [
     "CFLAGS",
