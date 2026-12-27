@@ -7,7 +7,8 @@ GRUB_TIMEOUT_STYLE=menu
 GRUB_CMDLINE_LINUX_DEFAULT="efi_pstore.pstore_disable=0"
 
 # Note that these are machine specific.
-GRUB_CMDLINE_LINUX="zswap.enabled=0 rootfstype=ext4"
+# Restoring devices in parallel sometimes makes the GPU firmware stop responding after hibernation, which leaves the screen black.
+GRUB_CMDLINE_LINUX="zswap.enabled=0 rootfstype=ext4 pm_async=off"
 
 hibernation_swap_file="$(swapon --show=NAME,TYPE --noheadings --raw |
     while read -r name type; do
