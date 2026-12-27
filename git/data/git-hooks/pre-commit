@@ -17,7 +17,40 @@ should_run() {
     esac
 }
 
+has_commits() {
+    git rev-parse --verify --quiet HEAD >/dev/null
+}
+
+needs_stash() {
+    has_unstaged_changes=false
+    if ! git diff --quiet
+    then
+        has_unstaged_changes=true
+    fi
+
+    untracked_files="$(git ls-files --others --exclude-standard)"
+
+    "$has_unstaged_changes" || [ -n "$untracked_files" ]
+}
+
 stashed=false
+
+stash() {
+    if ! has_commits
+    then
+        echo "Cannot stash since no commits have been made" >&2
+        return 1
+    fi
+
+    if ! needs_stash
+    then
+        return 0
+    fi
+
+    git stash push --keep-index --include-untracked --quiet
+
+    stashed=true
+}
 
 # shellcheck disable=SC2329 # False positive, it's passed to `trap`.
 restore() {
@@ -32,22 +65,7 @@ restore() {
 
 trap restore EXIT
 
-has_unstaged_changes=false
-if ! git diff --quiet
-then
-    has_unstaged_changes=true
-fi
-
-untracked_files="$(git ls-files --others --exclude-standard)"
-
-# The checks should see exactly what is staged, so everything else is stashed while they run.
-if "$has_unstaged_changes" || [ -n "$untracked_files" ]
-then
-    # move working tree -> stash
-    # set index -> working tree
-    git stash push --keep-index --include-untracked --quiet
-    stashed=true
-fi
+should_run stash && stash
 
 if [ -f "Cargo.toml" ] && should_run cargo
 then
