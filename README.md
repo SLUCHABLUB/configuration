@@ -109,6 +109,7 @@ sudo dotter deploy
 - share clipboard on tailnet
 - prepare message git hook 'Initial commit' on first commit
 - prepare message git hook Add TODO/WIP if commit contains some specific TODO marker
+- move git hooks to the config directory
 
 ### Pre migration
 
