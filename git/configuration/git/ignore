@@ -3,6 +3,3 @@
 .zed
 
 *.env
-
-.cargo
-.rustup
