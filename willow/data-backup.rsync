@@ -1,0 +1,26 @@
+# What to back up from XDG_DATA_HOME, as an rsync filter.
+#
+# rsync --archive --filter='merge willow/data-backup.rsync' "$XDG_DATA_HOME/"
+
+# Games
++ /Baba_Is_You/***
+- /osu/cache/
+- /osu/logs/
++ /osu/***
++ /PrismLauncher/
++ /PrismLauncher/instances/***
++ /PrismLauncher/instgroups.json
++ /PrismLauncher/prismlauncher.cfg
+
+# Steam keeps some saves itself, and Proton games keep theirs in their Windows user folder.
++ /Steam/
++ /Steam/userdata/***
++ /Steam/steamapps/
++ /Steam/steamapps/compatdata/
++ /Steam/steamapps/compatdata/*/
++ /Steam/steamapps/compatdata/*/pfx/
++ /Steam/steamapps/compatdata/*/pfx/drive_c/
++ /Steam/steamapps/compatdata/*/pfx/drive_c/users/
++ /Steam/steamapps/compatdata/*/pfx/drive_c/users/steamuser/***
+
+- *
