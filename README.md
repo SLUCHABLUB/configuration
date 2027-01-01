@@ -112,12 +112,17 @@ sudo dotter deploy
 - prepare message git hook 'Initial commit' on first commit
 - prepare message git hook Add TODO/WIP if commit contains some specific TODO marker
 - move git hooks to the config directory
+- set up a better data backup solution
+- figure out what to do with nicotine
+- auto unlock once with disc encryption
+- document sync
 
-### Pre migration
-
-- back up XDG_DATA_HOME to oak?
-- nicotine+
-- disc encryption?
+- unit conversion
+- unicode explorer
+- wikipedia & wiktionary
+- posix spec
+- regex explorer
+- typst repl
 
 ### Theme
 
@@ -132,7 +137,9 @@ sudo dotter deploy
     - kwalletmanager
 - prismlauncher
 - audacity
+- Zed TO-DOs
 - Zed buttons in popups look weird.
+- fix Alpine prompt emoji
 
 - better nu prompt character
 - fix JS/TS doc comments in zed
