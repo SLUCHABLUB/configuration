@@ -1,4 +1,7 @@
 type = internal
+restart = false
+
+depends-on: niri
 
 waits-for: dbus
 waits-for: pipewire

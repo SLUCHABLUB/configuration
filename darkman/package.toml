@@ -1,3 +1,5 @@
+depends = ["dinit"]
+
 [variables.commands]
 darkman = ["bash", "darkman", "notify-send"]
 

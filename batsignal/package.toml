@@ -1,4 +1,9 @@
 # Sends a notification when the battery runs low, for any machine with a battery.
 
+depends = ["dinit"]
+
+[variables.commands]
+batsignal = ["batsignal"]
+
 [variables.processes]
 batsignal = ["batsignal"]

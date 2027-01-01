@@ -1,0 +1,6 @@
+type = process
+command = /usr/bin/darkman run
+working-dir = $HOME
+smooth-recovery = true
+log-type = buffer
+depends-on: dbus

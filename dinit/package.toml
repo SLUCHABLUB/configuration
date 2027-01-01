@@ -1,7 +1,7 @@
 # Runs the user's services, such as the session bus and the audio server.
 
 [variables.commands]
-dinit = ["dinit", "userspawn"]
+dinit = ["dinit"]
 
 [variables.files]
 dinit = [
@@ -10,6 +10,3 @@ dinit = [
     "/etc/dinit.d/user/pipewire-pulse",
     "/etc/dinit.d/user/wireplumber",
 ]
-
-[variables.processes]
-dinit = ["dinit"]

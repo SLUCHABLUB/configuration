@@ -2,4 +2,8 @@
 
 mode="$1"
 
-kitten themes --cache-age=-1 --config-file-name=themes.conf --reload-in=all "Tilia ($mode)"
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+ln -sfn "$config/kitty/themes/$mode.conf" "$config/kitty/themes.conf"
+
+killall --quiet --signal USR1 kitty || true

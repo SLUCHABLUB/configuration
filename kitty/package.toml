@@ -1,7 +1,7 @@
 depends = ["darkman"]
 
 [variables.commands]
-kitty = ["infocmp", "kitty", "moor", "tic"]
+kitty = ["infocmp", "killall", "kitty", "moor", "tic"]
 
 [variables.fonts]
 kitty = ["JetBrainsMono Nerd Font Mono"]

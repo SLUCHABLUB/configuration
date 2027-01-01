@@ -1,0 +1,6 @@
+type = process
+command = /usr/bin/batsignal
+working-dir = $HOME
+smooth-recovery = true
+log-type = buffer
+depends-on: dbus

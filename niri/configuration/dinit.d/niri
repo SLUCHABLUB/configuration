@@ -1,0 +1,8 @@
+type = process
+command = /usr/bin/niri --session
+working-dir = $HOME
+restart = false
+ready-notification = pipevar:NOTIFY_FD
+# TODO: Log to a file instead.
+options: shares-console
+depends-on: dbus

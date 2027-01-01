@@ -17,6 +17,7 @@ words = [
     # Programs and projects
     "ALSA",
     "amdgpu",
+    "Artix",
     "AUR",
     "autoclickerd",
     "avahi",
@@ -40,6 +41,7 @@ words = [
     "darkman",
     "dbus",
     "dinit",
+    "dinitctl",
     "dotter",
     "dotter's",
     "eduroam",
@@ -151,7 +153,6 @@ words = [
     "tombi",
     "udevadm",
     "usermod",
-    "userspawn",
     "vesktop",
     "visudo",
     "waybar",
@@ -243,6 +244,10 @@ extra_words = [
 ]
 # Templates passed to mktemp.
 extra_ignore_patterns = ['X{6,}']
+
+[[overrides]]
+paths = ["*/configuration/dinit.d/*"]
+extra_words = ["pipevar"]
 
 # Keys in the theme are defined by eza.
 [[overrides]]
