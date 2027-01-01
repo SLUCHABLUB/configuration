@@ -1,0 +1,8 @@
+#!/bin/sh
+
+# Userspawn does not source .profile itself.
+. /etc/profile
+# shellcheck source=sh/home/.profile
+. "$HOME/.profile"
+
+exec dinit --user

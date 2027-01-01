@@ -1,0 +1,6 @@
+type = internal
+
+waits-for: dbus
+waits-for: pipewire
+waits-for: pipewire-pulse
+waits-for: wireplumber

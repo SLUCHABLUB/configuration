@@ -9,6 +9,12 @@ export XDG_STATE_HOME="{{ ENV.XDG_STATE_HOME | default(ENV.HOME ~ '/.local/state
 # Not part of the XDG Base Directory Specification but respected by some programs.
 export XDG_BIN_HOME="{{ ENV.XDG_BIN_HOME | default(ENV.HOME ~ '/.local/bin', true) }}"
 
+# The bus is started by the user's dinit, which only tells the services that it starts about it.
+if [ -n "${XDG_RUNTIME_DIR-}" ]
+then
+    export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+fi
+
 # Hall of shame
 export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME/java"
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
