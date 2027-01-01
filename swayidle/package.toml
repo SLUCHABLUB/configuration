@@ -1,4 +1,4 @@
 depends = ["swaylock"]
 
 [variables.commands]
-swayidle = ["swayidle", "niri", "systemctl"]
+swayidle = ["swayidle", "niri", "loginctl"]

@@ -1,4 +1,4 @@
 timeout 60 'lock -f'
 timeout 120 'niri msg action power-off-monitors'
-timeout 300 'systemctl suspend-then-hibernate'
+timeout 300 'loginctl suspend-then-hibernate'
 before-sleep 'lock -f'
