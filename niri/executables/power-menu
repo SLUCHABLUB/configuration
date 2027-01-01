@@ -3,8 +3,8 @@
 choice="$(printf '%s\n' Suspend Hibernate Reboot 'Power off' | fuzzel --dmenu --prompt 'Power: ')" || exit 0
 
 case "$choice" in
-Suspend) exec systemctl suspend ;;
-Hibernate) exec systemctl hibernate ;;
-Reboot) exec systemctl reboot ;;
-'Power off') exec systemctl poweroff ;;
+Suspend) exec loginctl suspend ;;
+Hibernate) exec loginctl hibernate ;;
+Reboot) exec loginctl reboot ;;
+'Power off') exec loginctl poweroff ;;
 esac
