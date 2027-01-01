@@ -45,6 +45,8 @@ words = [
     "dotter",
     "dotter's",
     "eduroam",
+    "elogind",
+    "elogind's",
     "endfor",
     "endmacro",
     "eza",
@@ -62,7 +64,6 @@ words = [
     "glibc's",
     "globbing",
     "gsettings",
-    "hostnamectl",
     "includedir",
     "infocmp",
     "initramfs",
@@ -108,7 +109,6 @@ words = [
     "nuon",
     "nushell",
     "oklab",
-    "oomd",
     "pacman",
     "paru",
     "pgrep",
@@ -117,7 +117,6 @@ words = [
     "playerctl",
     "poweroff",
     "prismlauncher",
-    "pstore",
     "ptrace",
     "pwfeedback",
     "quickshell",
@@ -138,7 +137,6 @@ words = [
     "swaybg",
     "swayidle",
     "swaylock",
-    "systemctl",
     "tailnet",
     "tailscale",
     "tailscaled",
@@ -147,8 +145,6 @@ words = [
     "textadept's",
     "tilia",
     "tilia's",
-    "timedatectl",
-    "timesyncd",
     "tojson",
     "tombi",
     "udevadm",
@@ -466,13 +462,6 @@ extra_words = [
 [[overrides]]
 paths = ["system/pam/**"]
 extra_words = ["Bitwarden's", "blowfish", "kdewallet", "kwallet", "kwalletd", "niri's", "polkit's"]
-
-[[overrides]]
-paths = ["system/systemd/etc/systemd/resolved.conf.d/*"]
-extra_words = [
-    "DNSSEC",
-    "TLS",
-]
 
 [[overrides]]
 paths = ["system/joycond/**", "system/udev/**"]

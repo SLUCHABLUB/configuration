@@ -49,34 +49,43 @@ stale() {
 {{/if}}
 
 {{#if dotter.packages.docker}}
-    if systemctl is-active --quiet docker; then
+    if dinitctl --quiet is-started dockerd; then
         echo "Restarting docker."
-        systemctl restart docker
+        dinitctl restart dockerd
     fi
 {{/if}}
 
 {{#if dotter.packages.hostname}}
 
     {{#if hostname}}
-        current_hostname="$(hostnamectl --static hostname)"
+        current_hostname="$(cat /etc/hostname 2>/dev/null || true)"
 
         if [ "$current_hostname" != "{{hostname}}" ]; then
             echo "Setting the host name from $current_hostname to {{hostname}}."
-            hostnamectl hostname "{{hostname}}"
+            echo "{{hostname}}" > /etc/hostname
+            echo "{{hostname}}" > /proc/sys/kernel/hostname
         fi
     {{else}}
-        echo "No host name is set, so it is left as $(hostnamectl hostname)." >&2
+        echo "No host name is set, so it is left as $(cat /proc/sys/kernel/hostname)." >&2
         echo "Set the 'hostname' variable in local.toml." >&2
     {{/if}}
 
 {{/if}}
 
 {{#if dotter.packages.timezone}}
-    current_timezone="$(timedatectl show --property=Timezone --value)"
+    zones=/usr/share/zoneinfo
+    current_timezone="$(readlink /etc/localtime || true)"
+    current_timezone="${current_timezone#*"$zones/"}"
 
     if [ "$current_timezone" != "{{timezone}}" ]; then
         echo "Setting the timezone from $current_timezone to {{timezone}}."
-        timedatectl set-timezone "{{timezone}}"
+
+        if [ ! -f "$zones/{{timezone}}" ]; then
+            echo "There is no timezone called {{timezone}}." >&2
+            exit 1
+        fi
+
+        ln -sfn "$zones/{{timezone}}" /etc/localtime
     fi
 {{/if}}
 

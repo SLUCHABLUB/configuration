@@ -1,2 +1,1 @@
-[variables.commands]
-hostname = ["hostnamectl"]
+# The host name is the hostname variable in local.toml.

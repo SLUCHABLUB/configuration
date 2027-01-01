@@ -1,2 +1,2 @@
 [variables.commands]
-docker = ["docker", "systemctl"]
+docker = ["docker", "dinitctl"]

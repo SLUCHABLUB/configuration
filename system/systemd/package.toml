@@ -1,5 +1,0 @@
-[variables.commands]
-systemd = ["systemctl"]
-
-[variables.processes]
-systemd = ["systemd-oomd", "systemd-resolved", "systemd-timesyncd"]
