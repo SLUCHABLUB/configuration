@@ -86,6 +86,7 @@ words = [
     "loadkeys",
     "loginctl",
     "logind",
+    "lsblk",
     "makepkg",
     "mako",
     "makoctl",
@@ -409,7 +410,10 @@ extra_words = [
 [[overrides]]
 paths = ["system/grub/**"]
 extra_words = [
+    "cryptdevice",
+    "FSTYPE",
     "gpt",
+    "LUKS",
     "msdos",
     "rootfstype",
 ]

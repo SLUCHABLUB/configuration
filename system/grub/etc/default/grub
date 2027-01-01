@@ -26,6 +26,32 @@ if [ -n "$hibernation_swap_file" ]; then
     GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX resume=UUID=$hibernation_uuid resume_offset=$hibernation_offset"
 fi
 
+root_device="$(findmnt --noheadings --nofsroot --output SOURCE /)"
+root_mapping="$(lsblk --inverse --noheadings --raw --output TYPE,NAME "$root_device" |
+    while read -r type name; do
+        if [ "$type" = crypt ]; then
+            echo "$name"
+            break
+        fi
+    done)"
+
+if [ -n "$root_mapping" ]; then
+    encrypted_uuid="$(lsblk --inverse --noheadings --raw --output FSTYPE,UUID "$root_device" |
+        while read -r type uuid; do
+            if [ "$type" = crypto_LUKS ]; then
+                echo "$uuid"
+                break
+            fi
+        done)"
+
+    if [ -z "$encrypted_uuid" ]; then
+        echo "The root file system is encrypted, but the UUID of its partition was not found" >&2
+        exit 1
+    fi
+
+    GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX cryptdevice=UUID=$encrypted_uuid:$root_mapping"
+fi
+
 # Preload partition table formats to ensure they're loaded.
 GRUB_PRELOAD_MODULES="part_gpt part_msdos"
 
