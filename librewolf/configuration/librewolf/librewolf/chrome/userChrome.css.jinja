@@ -1,0 +1,116 @@
+{# Prints the Tilia colours of a mode as CSS variables. #}
+{% macro tilia_colours(colours) %}
+--tilia-primary-background: {{ colours.background.primary }};
+--tilia-secondary-background: {{ colours.background.secondary }};
+--tilia-tertiary-background: {{ colours.background.tertiary }};
+--tilia-hover: {{ colours.hover }};
+--tilia-secondary-hover: {{ colours.hovered.secondary }};
+--tilia-tertiary-hover: {{ colours.hovered.tertiary }};
+--tilia-selection: {{ colours.selection }};
+--tilia-border: {{ colours.border }};
+--tilia-disabled: {{ colours.disabled }};
+--tilia-unimportant: {{ colours.unimportant }};
+--tilia-text: {{ colours.text }};
+--tilia-red: {{ colours.red }};
+--tilia-yellow: {{ colours.yellow }};
+--tilia-green: {{ colours.green }};
+--tilia-purple: {{ colours.purple }};
+{%- endmacro %}
+{# Sets a LibreWolf variable to a Tilia colour. #}
+{% macro variable(name, colour) %}--{{ name }}: var(--tilia-{{ colour }}) !important;{% endmacro %}
+/* Tilia colours for the LibreWolf chrome. */
+
+:root {
+    {{ tilia_colours(light) | indent(4) }}
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        {{ tilia_colours(dark) | indent(8) }}
+    }
+}
+
+:root {
+    /* Window */
+    {{ variable("toolbox-background-color",          "primary-background") }}
+    {{ variable("toolbox-background-color-inactive", "primary-background") }}
+    {{ variable("toolbox-text-color",                "text") }}
+    {{ variable("toolbox-text-color-inactive",       "unimportant") }}
+    {{ variable("toolbar-background-color",          "primary-background") }}
+    {{ variable("toolbar-text-color",                "text") }}
+    {{ variable("tabpanel-background-color",         "primary-background") }}
+    {{ variable("chrome-content-separator-color",    "border") }}
+    {{ variable("toolbarseparator-color",            "border") }}
+
+    /* Toolbar Buttons */
+    {{ variable("toolbarbutton-icon-fill",               "text") }}
+    {{ variable("toolbarbutton-icon-fill-attention",     "purple") }}
+    {{ variable("toolbarbutton-background-color-hover",  "hover") }}
+    {{ variable("toolbarbutton-background-color-active", "selection") }}
+
+    /* Accent */
+    {{ variable("focus-outline-color",  "purple") }}
+    {{ variable("color-accent-primary", "purple") }}
+
+    /* Tabs */
+    {{ variable("tab-text-color",                "unimportant") }}
+    {{ variable("tab-text-color-hover",          "text") }}
+    {{ variable("tab-text-color-selected",       "text") }}
+    {{ variable("tab-background-color-hover",    "hover") }}
+    {{ variable("tab-background-color-selected", "secondary-background") }}
+    {{ variable("tab-icon-fill-loading",         "purple") }}
+
+    /* The address bar */
+    {{ variable("toolbar-field-background-color",       "secondary-background") }}
+    {{ variable("toolbar-field-text-color",             "text") }}
+    {{ variable("toolbar-field-border-color",           "border") }}
+    {{ variable("toolbar-field-background-color-focus", "secondary-background") }}
+    {{ variable("toolbar-field-text-color-focus",       "text") }}
+    {{ variable("toolbar-field-border-color-focus",     "purple") }}
+    {{ variable("lwt-toolbar-field-highlight",          "selection") }}
+    {{ variable("lwt-toolbar-field-highlight-text",     "text") }}
+
+    /* The Address Bar's Suggestions */
+    {{ variable("urlbarview-background-color-selected", "selection") }}
+    {{ variable("urlbarview-text-color-selected",       "text") }}
+
+    /* Popups */
+    {{ variable("panel-background-color", "tertiary-background") }}
+    {{ variable("panel-text-color",       "text") }}
+    {{ variable("panel-border-color",     "border") }}
+    {{ variable("panel-separator-color",  "border") }}
+
+    /* Sidebar */
+    {{ variable("sidebar-background-color", "secondary-background") }}
+    {{ variable("sidebar-text-color",       "text") }}
+    {{ variable("sidebar-border-color",     "border") }}
+}
+
+:is(menu, menuitem)[_moz-menuactive]:not([disabled]) {
+    background-color: var(--tilia-tertiary-hover) !important;
+    color: var(--tilia-text) !important;
+}
+
+.tab-background {
+    border: 2px solid transparent !important;
+    border-radius: 6px !important;
+}
+
+.tab-background:is([selected], [multiselected]) {
+    border-color: var(--tilia-purple) !important;
+}
+
+#urlbar-background {
+    border-width: 2px !important;
+    border-radius: 6px !important;
+}
+
+#nav-bar toolbarspring {
+    display: none !important;
+}
+
+#stop-reload-button,
+#fire-button,
+.titlebar-buttonbox-container {
+    display: none !important;
+}

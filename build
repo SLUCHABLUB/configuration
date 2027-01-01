@@ -1,10 +1,19 @@
 #!/bin/sh
 
-# Compile every *.esh template under the repo to its target file via esh.
-# Templates whose basename (sans .esh) contains the literal token "MODE" are dual-mode:
-# each one produces two outputs with "MODE" replaced by "dark" and "light" respectively,
-# and TILIA_MODE set accordingly.
-# Everything else is a single-output template.
+# Renders every *.jinja template in the repository with minijinja, next to the template and without the .jinja.
+#
+# Templates whose name contains the token "MODE" are rendered once for each of Tilia's modes,
+# with "MODE" replaced by "dark" or "light".
+# They get that mode's colours from generated/theme.toml as their variables, and the mode itself as `mode`.
+# The colours are also given together as `colours`, so that a template can look one up by its name.
+# Other templates get the colours of both modes, as `dark` and `light`.
+# Every template also gets the environment as `ENV`,
+# and the variables that its package's template-data prints as TOML, if the package has one.
+#
+# Templates at the top of a package are not rendered,
+# since they are helpers that the other templates import.
+#
+# The files that the templates are rendered from, such as the theme, are written to the generated directory.
 #
 # Afterwards, the dotter configurations are generated from the packages (see generate-dotter-configuration),
 # which needs the templates' outputs to exist.
@@ -13,29 +22,50 @@
 
 set -e
 
-# Invoke a callback for every (mode, output, template) triple derived from
-# the *.esh files under the repo. For single-output templates, mode is empty.
+cd "$(dirname "$0")"
+
+generated=generated
+theme="$generated/theme.toml"
+
+# Invoke a callback for every (mode, output, template) triple derived from the templates.
+# For templates that are rendered once, mode is empty.
 for_each_output() {
     callback="$1"
 
-    find . -name '*.esh' -not -path './.git/*' | while IFS= read -r template; do
-        template_base="$(basename "$template" .esh)"
+    find . -name '*.jinja' -not -path './.git/*' | while IFS= read -r template; do
+        template_directory="$(dirname "$template")"
+
+        if [ -e "$template_directory/package.toml" ]; then
+            continue
+        fi
+
+        template_base="$(basename "$template" .jinja)"
 
         case "$template_base" in
         *MODE*)
-            template_dir="$(dirname "$template")"
             prefix="${template_base%%MODE*}"
             suffix="${template_base#*MODE}"
 
             for mode in dark light; do
-                "$callback" "$mode" "$template_dir/$prefix$mode$suffix" "$template"
+                "$callback" "$mode" "$template_directory/$prefix$mode$suffix" "$template"
             done
             ;;
         *)
-            "$callback" '' "${template%.esh}" "$template"
+            "$callback" '' "${template%.jinja}" "$template"
             ;;
         esac
     done
+}
+
+# Prints the directory of the package that a file is in.
+package_of() {
+    directory="$(dirname "$1")"
+
+    while [ ! -e "$directory/package.toml" ]; do
+        directory="$(dirname "$directory")"
+    done
+
+    printf '%s\n' "$directory"
 }
 
 generate_one() {
@@ -43,11 +73,23 @@ generate_one() {
     output="$2"
     template="$3"
 
+    package="$(package_of "$template")"
+
+    set -- --strict --trim-blocks --lstrip-blocks --env --output "$output" "$template"
+
     if [ -n "$mode" ]; then
-        TILIA_MODE="$mode" esh -o "$output" -- "$template"
+        set -- "$@" --define "mode=$mode" --define "colours:=$(cat "$generated/$mode.json")" "$generated/$mode.json"
     else
-        esh -o "$output" -- "$template"
+        set -- "$@" "$theme"
     fi
+
+    if [ -x "$package/template-data" ]; then
+        template_data="$generated/template-data/$(basename "$package").toml"
+        "$package/template-data" >"$template_data"
+        set -- "$@" "$template_data"
+    fi
+
+    minijinja-cli "$@"
 }
 
 clean_one() {
@@ -58,17 +100,27 @@ clean_one() {
 
 case "${1:-generate}" in
 generate)
+    mkdir -p "$generated/template-data"
+
+    ./generate-theme >"$theme"
+
+    # The colours of one mode are selected here, since minijinja can only select from all of its data at once.
+    for mode in dark light; do
+        minijinja-cli --template "{{ $mode | tojson }}" '' "$theme" >"$generated/$mode.json"
+    done
+
     for_each_output generate_one
     ./generate-dotter-configuration user
     ./generate-dotter-configuration system
     ;;
 clean)
     for_each_output clean_one
+    rm -rf "$generated"
     rm -f .dotter/global.toml .dotter/local.toml.template
     rm -f system/.dotter/global.toml system/.dotter/local.toml.template
     ;;
 *)
-    echo "usage: $0 [build|clean]" >&2
+    echo "usage: $0 [generate|clean]" >&2
     exit 2
     ;;
 esac

@@ -1,32 +1,31 @@
-<%
-foreground() {
-    tilia get-colour "$1" "0xbbggrr" | tr -d '\n'
-}
-
-background() {
-    tilia get-background --level primary "$1" "0xbbggrr" | tr -d '\n'
-}
--%>
--- Tilia Arrow (<%= $TILIA_MODE %>) theme for Textadept.
+{# Textadept reads colours as integers in the order blue, green, red. #}
+{% macro bbggrr(colour) %}
+0x{{ colour[5:7] }}{{ colour[3:5] }}{{ colour[1:3] }}
+{%- endmacro %}
+{% macro rainbow(colour) %}
+{ fore = {{ bbggrr(colours[colour]) }}, back = {{ bbggrr(associated[colour].primary) }} }
+{%- endmacro %}
+-- Tilia Arrow ({{ mode }}) theme for Textadept.
 
 local view, styles = view, view.styles
 
-local primary_background   = <% foreground primary-background   %>
-local secondary_background = <% foreground secondary-background %>
-local hover                = <% foreground hover                %>
-local selection            = <% foreground selection            %>
-local border               = <% foreground border               %>
-local disabled             = <% foreground disabled             %>
-local unimportant          = <% foreground unimportant          %>
-local text                 = <% foreground text                 %>
+local primary_background   = {{ bbggrr(background.primary)   }}
+local secondary_background = {{ bbggrr(background.secondary) }}
+local tertiary_background  = {{ bbggrr(background.tertiary)  }}
+local hover                = {{ bbggrr(hover)                }}
+local selection            = {{ bbggrr(selection)            }}
+local border               = {{ bbggrr(border)               }}
+local disabled             = {{ bbggrr(disabled)             }}
+local unimportant          = {{ bbggrr(unimportant)          }}
+local text                 = {{ bbggrr(text)                 }}
 
-local red    = { fore = <% foreground red    %>, back = <% background red    %> }
-local orange = { fore = <% foreground orange %>, back = <% background orange %> }
-local yellow = { fore = <% foreground yellow %>, back = <% background yellow %> }
-local green  = { fore = <% foreground green  %>, back = <% background green  %> }
-local cyan   = { fore = <% foreground cyan   %>, back = <% background cyan   %> }
-local blue   = { fore = <% foreground blue   %>, back = <% background blue   %> }
-local purple = { fore = <% foreground purple %>, back = <% background purple %> }
+local red    = {{ rainbow("red")    }}
+local orange = {{ rainbow("orange") }}
+local yellow = {{ rainbow("yellow") }}
+local green  = {{ rainbow("green")  }}
+local cyan   = {{ rainbow("cyan")   }}
+local blue   = {{ rainbow("blue")   }}
+local purple = {{ rainbow("purple") }}
 
 -- Predefined styles.
 styles[view.STYLE_DEFAULT] = { fore = text, back = primary_background }

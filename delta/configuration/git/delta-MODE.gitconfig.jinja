@@ -1,0 +1,21 @@
+{% macro with_background(colour) %}{{ colours[colour] }} {{ associated[colour].primary }}{% endmacro %}
+[delta]
+    {{ mode }} = true
+    syntax-theme = Tilia Arrow ({{ mode }})
+
+    line-numbers-minus-style = "{{ with_background("red") }}"
+    line-numbers-plus-style  = "{{ with_background("green") }}"
+    line-numbers-zero-style  = "{{ unimportant }}"
+    line-numbers-left-style  = "{{ unimportant }}"
+    line-numbers-right-style = "{{ unimportant }}"
+
+    file-style            = "{{ text }}"
+    file-decoration-style = "{{ border }}"
+
+    commit-style            = "{{ text }}"
+    commit-decoration-style = "{{ border }}"
+
+    merge-conflict-ours-diff-header-style   = "{{ with_background("orange") }}"
+    merge-conflict-theirs-diff-header-style = "{{ with_background("orange") }}"
+
+    whitespace-error-style = "{{ red }}"

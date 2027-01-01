@@ -42,7 +42,8 @@ words = [
     "dotter",
     "dotter's",
     "eduroam",
-    "esh",
+    "endfor",
+    "endmacro",
     "eza",
     "fastfetch",
     "filefrag",
@@ -87,6 +88,7 @@ words = [
     "mako",
     "makoctl",
     "mdns",
+    "minijinja",
     "mkconfig",
     "mkdir",
     "mkinitcpio",
@@ -99,6 +101,7 @@ words = [
     "nsswitch",
     "nuon",
     "nushell",
+    "oklab",
     "oomd",
     "pacman",
     "paru",
@@ -112,7 +115,9 @@ words = [
     "pwfeedback",
     "quickshell",
     "rclone",
+    "readline's",
     "readlink",
+    "rosé",
     "rustup",
     "sed",
     "setsid",
@@ -134,8 +139,10 @@ words = [
     "textadept",
     "textadept's",
     "tilia",
+    "tilia's",
     "timedatectl",
     "timesyncd",
+    "tojson",
     "tombi",
     "udevadm",
     "usermod",
@@ -160,6 +167,8 @@ words = [
     "devcoredump",
     "hardlinks",
     "mirrorlist",
+    "subtable",
+    "subtables",
     "tunables",
     "vconsole",
     "yama",
@@ -241,7 +250,7 @@ extra_words = ["autoload"]
 extra_ignore_patterns = ['^\s*[\w-]+:']
 
 [[overrides]]
-paths = ["**/*.tmTheme.esh"]
+paths = ["**/*.tmTheme.jinja"]
 extra_words = ["invisibles"]
 
 [[overrides]]
@@ -304,7 +313,7 @@ paths = [
     "generate-dotter-configuration",
     "git/configuration/git/config",
     "git/data/git-hooks/*",
-    "readline/configuration/readline/inputrc.esh",
+    "readline/configuration/readline/inputrc.jinja",
 ]
 extra_words = [
     "esac",
@@ -338,7 +347,7 @@ extra_words = [
 extra_ignore_patterns = ['^output ".*"']
 
 [[overrides]]
-paths = ["sh/home/.profile.esh"]
+paths = ["sh/home/.profile.jinja"]
 extra_words = [
     "GNUPGHOME",
     "GOPATH",
@@ -360,6 +369,11 @@ paths = ["starship/**"]
 extra_words = ["pipestatus"]
 
 [[overrides]]
+paths = ["generate-theme"]
+# Python's names.
+extra_words = ["cbrt", "dataclass", "dataclasses"]
+
+[[overrides]]
 paths = ["librewolf/**"]
 extra_words = [
     "buttonbox",
@@ -367,7 +381,6 @@ extra_words = [
     "menuactive",
     "multiselected",
     "Noto",
-    "oklab",
     "toolbarspring",
     "urlbar",
 ]
@@ -375,7 +388,7 @@ extra_ignore_patterns = [
     # Preference names, which are defined by the browser.
     'pref\("[^"]*"',
     # The browser's style variables, listed with the colours they are set to.
-    '<% variable +[a-z-]+ +[a-z-]+ *%>',
+    '\{\{ variable\("[a-z-]+", +"[a-z-]+"\) \}\}',
 ]
 
 [[overrides]]

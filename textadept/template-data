@@ -1,0 +1,8 @@
+#!/bin/sh
+
+handled_jobs='copy paste clear scrolling'
+
+cat <<END
+handled_jobs = '$handled_jobs'
+handled_jobs_base64 = '$(printf %s "$handled_jobs" | base64)'
+END

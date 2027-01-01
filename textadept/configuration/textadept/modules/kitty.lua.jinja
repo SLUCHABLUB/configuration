@@ -13,10 +13,9 @@ kitty.is_terminal = os.getenv('TERM') == 'xterm-kitty'
 local ESCAPE = '\27'
 local BELL = '\7'
 
-<% handled_jobs='copy paste clear scrolling' -%>
--- The jobs textadept does itself: <%= "$handled_jobs" %>.
+-- The jobs textadept does itself: {{ handled_jobs }}.
 -- User variable values are base64 encoded.
-local SET_HANDLED_JOBS = ESCAPE .. ']1337;SetUserVar=handles=<%= "$(printf '%s' "$handled_jobs" | base64)" %>' .. BELL
+local SET_HANDLED_JOBS = ESCAPE .. ']1337;SetUserVar=handles={{ handled_jobs_base64 }}' .. BELL
 local UNSET_HANDLED_JOBS = ESCAPE .. ']1337;SetUserVar=handles' .. BELL
 local PUSH_DISAMBIGUATED_KEYS = ESCAPE .. '[>1u'
 local POP_KEYBOARD_MODE = ESCAPE .. '[<u'

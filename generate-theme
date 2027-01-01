@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+
+# Prints the colours of the Tilia theme as TOML, with a table for each mode.
+# The templates read them from generated/theme.toml, which the build script writes from this.
+#
+# The colours and how the derived ones are made are specified in the Tilia read-me.
+# Derived colours are kept apart from the colours they are derived from, since a TOML key cannot be both a value and a table:
+#
+#   background.<level>                         a background
+#   associated.<foreground>.<level>            the background of a foreground colour placed on a background
+#   hovered.<level>                            a hovered element on a background
+#   tinted.<strength>.<rainbow colour>.<level> a background tinted by a rainbow colour
+#
+# Usage: ./generate-theme > generated/theme.toml
+
+import math
+from dataclasses import dataclass
+from typing import Any, Literal, Self, TypeAliasType, get_args
+
+type Mode = Literal["dark", "light"]
+type Level = Literal["primary", "secondary", "tertiary"]
+type AchromaticColour = Literal["disabled", "unimportant", "text"]
+type RainbowColour = Literal["red", "orange", "yellow", "green", "cyan", "blue", "purple"]
+type ForegroundColour = AchromaticColour | RainbowColour
+type Strength = Literal["weak", "strong"]
+
+# A colour in sRGB, written as a hash sign followed by two hexadecimal digits for each of red, green and blue.
+type Hexadecimal = str
+# A TOML table, whose values are colours or other tables.
+type Table = dict[str, Hexadecimal | Table]
+
+
+
+def literals(alias: TypeAliasType) -> tuple[Any, ...]:
+    """Lists the values of an alias of a literal type, in the order they are written."""
+    return get_args(alias.__value__)
+
+
+MODES: tuple[Mode, ...] = literals(Mode)
+LEVELS: tuple[Level, ...] = literals(Level)
+ACHROMATIC_COLOURS: tuple[AchromaticColour, ...] = literals(AchromaticColour)
+RAINBOW_COLOURS: tuple[RainbowColour, ...] = literals(RainbowColour)
+FOREGROUND_COLOURS: tuple[ForegroundColour, ...] = ACHROMATIC_COLOURS + RAINBOW_COLOURS
+
+# How far the associated background of a rainbow colour is interpolated from the background to the colour, in light mode.
+ASSOCIATED_INTERPOLATION = 0.1
+# How far a hovered background is interpolated from the background to the selection colour.
+HOVERED_INTERPOLATION = 0.5
+TINT_INTERPOLATIONS: dict[Strength, float] = {"weak": 0.2, "strong": 0.4}
+
+
+@dataclass(frozen=True)
+class RosePine:
+    """A variant of the Rosé Pine palette (https://rosepinetheme.com/palette), which Tilia is based on."""
+
+    base: Hexadecimal
+    surface: Hexadecimal
+    overlay: Hexadecimal
+    muted: Hexadecimal
+    subtle: Hexadecimal
+    text: Hexadecimal
+    love: Hexadecimal
+    gold: Hexadecimal
+    rose: Hexadecimal
+    pine: Hexadecimal
+    foam: Hexadecimal
+    iris: Hexadecimal
+    highlight_low: Hexadecimal
+    highlight_med: Hexadecimal
+    highlight_high: Hexadecimal
+
+
+# The dark mode uses the main variant and the light mode uses Dawn.
+ROSE_PINE: dict[Mode, RosePine] = {
+    "dark": RosePine(
+        base="#191724",
+        surface="#1f1d2e",
+        overlay="#26233a",
+        muted="#6e6a86",
+        subtle="#908caa",
+        text="#e0def4",
+        love="#eb6f92",
+        gold="#f6c177",
+        rose="#ebbcba",
+        pine="#31748f",
+        foam="#9ccfd8",
+        iris="#c4a7e7",
+        highlight_low="#21202e",
+        highlight_med="#403d52",
+        highlight_high="#524f67",
+    ),
+    "light": RosePine(
+        base="#faf4ed",
+        surface="#fffaf3",
+        overlay="#f2e9e1",
+        muted="#9893a5",
+        subtle="#797593",
+        text="#575279",
+        love="#b4637a",
+        gold="#ea9d34",
+        rose="#d7827e",
+        pine="#286983",
+        foam="#56949f",
+        iris="#907aa9",
+        highlight_low="#f4ede8",
+        highlight_med="#dfdad9",
+        highlight_high="#cecacd",
+    ),
+}
+
+
+# The conversions between sRGB and Oklab are from https://bottosson.github.io/posts/oklab.
+
+
+def to_linear(channel: float) -> float:
+    if channel <= 0.04045:
+        return channel / 12.92
+    return math.pow((channel + 0.055) / 1.055, 2.4)
+
+
+def from_linear(channel: float) -> float:
+    if channel <= 0.0031308:
+        return channel * 12.92
+    return 1.055 * math.pow(channel, 1 / 2.4) - 0.055
+
+
+@dataclass(frozen=True)
+class Oklab:
+    lightness: float
+    a: float
+    b: float
+
+    @classmethod
+    def from_hexadecimal(cls, hexadecimal: Hexadecimal) -> Self:
+        red, green, blue = (to_linear(int(hexadecimal[index : index + 2], 16) / 255) for index in (1, 3, 5))
+
+        long =   math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue)
+        medium = math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue)
+        short =  math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue)
+
+        return cls(
+            0.2104542553 * long + 0.7936177850 * medium - 0.0040720468 * short,
+            1.9779984951 * long - 2.4285922050 * medium + 0.4505937099 * short,
+            0.0259040371 * long + 0.7827717662 * medium - 0.8086757660 * short,
+        )
+
+    def to_hexadecimal(self) -> Hexadecimal:
+        long =   (self.lightness + 0.3963377774 * self.a + 0.2158037573 * self.b) ** 3
+        medium = (self.lightness - 0.1055613458 * self.a - 0.0638541728 * self.b) ** 3
+        short =  (self.lightness - 0.0894841775 * self.a - 1.2914855480 * self.b) ** 3
+
+        channels = (
+            +4.0767416621 * long - 3.3077115913 * medium + 0.2309699292 * short,
+            -1.2684380046 * long + 2.6097574011 * medium - 0.3413193965 * short,
+            -0.0041960863 * long - 0.7034186147 * medium + 1.7076147010 * short,
+        )
+
+        # Colours outside of sRGB are clipped to it.
+        return "#" + "".join(f"{round(min(max(from_linear(channel), 0), 1) * 255):02x}" for channel in channels)
+
+    def interpolate(self, other: Self, amount: float) -> Self:
+        return type(self)(
+            self.lightness + (other.lightness - self.lightness) * amount,
+            self.a + (other.a - self.a) * amount,
+            self.b + (other.b - self.b) * amount,
+        )
+
+
+def interpolate(start: Hexadecimal, end: Hexadecimal, amount: float) -> Hexadecimal:
+    return Oklab.from_hexadecimal(start).interpolate(Oklab.from_hexadecimal(end), amount).to_hexadecimal()
+
+
+def green(rose_pine: RosePine) -> Hexadecimal:
+    """Rosé Pine has no green, so it is made roughly complementary to purple."""
+    purple = Oklab.from_hexadecimal(rose_pine.iris)
+    background = Oklab.from_hexadecimal(rose_pine.base)
+
+    return Oklab(purple.lightness, background.a - purple.a, background.b - purple.b).to_hexadecimal()
+
+
+def colours(mode: Mode) -> Table:
+    rose_pine = ROSE_PINE[mode]
+
+    hover = rose_pine.highlight_low
+    selection = rose_pine.highlight_med
+
+    foreground: dict[ForegroundColour, Hexadecimal] = {
+        "disabled": rose_pine.muted,
+        "unimportant": rose_pine.subtle,
+        "text": rose_pine.text,
+        "red": rose_pine.love,
+        "orange": rose_pine.rose,
+        "yellow": rose_pine.gold,
+        "green": green(rose_pine),
+        "cyan": rose_pine.foam,
+        "blue": rose_pine.pine,
+        "purple": rose_pine.iris,
+    }
+
+    background: dict[Level, Hexadecimal] = {
+        "primary": rose_pine.base,
+        "secondary": rose_pine.surface,
+        "tertiary": rose_pine.overlay,
+    }
+
+    def associated(colour: ForegroundColour, level: Level) -> Hexadecimal:
+        if colour in ACHROMATIC_COLOURS or mode == "dark":
+            return background[level]
+        return interpolate(background[level], foreground[colour], ASSOCIATED_INTERPOLATION)
+
+    def hovered(level: Level) -> Hexadecimal:
+        # The hover colour from the palette is meant for the primary background.
+        if level == "primary":
+            return hover
+        return interpolate(background[level], selection, HOVERED_INTERPOLATION)
+
+    def tinted(colour: RainbowColour, level: Level, strength: Strength) -> Hexadecimal:
+        return interpolate(background[level], foreground[colour], TINT_INTERPOLATIONS[strength])
+
+    return {
+        "hover": hover,
+        "selection": selection,
+        "border": rose_pine.highlight_high,
+        **{colour: foreground[colour] for colour in FOREGROUND_COLOURS},
+        "background": {level: background[level] for level in LEVELS},
+        "associated": {
+            colour: {level: associated(colour, level) for level in LEVELS} for colour in FOREGROUND_COLOURS
+        },
+        "hovered": {level: hovered(level) for level in LEVELS},
+        "tinted": {
+            strength: {
+                colour: {level: tinted(colour, level, strength) for level in LEVELS} for colour in RAINBOW_COLOURS
+            }
+            for strength in TINT_INTERPOLATIONS
+        },
+    }
+
+
+def print_table(name: str, table: Table) -> None:
+    """Prints the values of a table under its header, followed by its subtables."""
+    values = {key: value for key, value in table.items() if isinstance(value, str)}
+    subtables = {key: value for key, value in table.items() if isinstance(value, dict)}
+
+    # A table with only subtables needs no header of its own.
+    if values:
+        print(f"[{name}]")
+        for key, value in values.items():
+            print(f'{key} = "{value}"')
+        print()
+
+    for key, subtable in subtables.items():
+        print_table(f"{name}.{key}", subtable)
+
+
+def main() -> None:
+    for mode in MODES:
+        print_table(mode, colours(mode))
+
+
+if __name__ == "__main__":
+    main()

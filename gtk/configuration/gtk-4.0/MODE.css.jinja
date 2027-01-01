@@ -1,0 +1,8 @@
+{% from "../../colours.jinja" import gtk_colours with context %}
+/* Tilia ({{ mode }}) colours for libadwaita and GTK 4. */
+
+:root {
+{% for name, colour in gtk_colours %}
+    --{{ name }}: {{ colour }};
+{% endfor %}
+}

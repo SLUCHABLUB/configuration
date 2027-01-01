@@ -9,3 +9,4 @@ system/.dotter/cache.toml
 system/.dotter/cache/
 system/.dotter/global.toml
 system/.dotter/local.toml.template
+generated/

@@ -4,8 +4,10 @@
 
 - [dotter](https://github.com/SuperCuber/dotter)
     For deploying
-- [esh](https://github.com/jirutka/esh)
+- [minijinja-cli](https://github.com/mitsuhiko/minijinja/tree/main/minijinja-cli)
     For building
+- Python 3
+    For building the theme's colours
 
 Each package may have additional dependencies but these are checked by dotter in pre-deploy.
 
@@ -119,7 +121,7 @@ sudo dotter deploy
 
 ### Theme
 
-- the big theme refactor (json & jinja)
+- finish the big theme refactor
 
 - discord (vesktop)
 - GRUB

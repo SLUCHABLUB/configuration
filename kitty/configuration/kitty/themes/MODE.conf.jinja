@@ -1,0 +1,51 @@
+## name: Tilia ({{ mode }})
+## author: SLUCHABLUB
+## license: GPL-3.0-or-later
+## upstream: https://github.com/SLUCHABLUB/configuration/blob/main/kitty/configuration/kitty/themes/{{ mode }}.conf
+## blurb:
+
+foreground {{ text               }}
+background {{ background.primary }}
+
+selection_foreground {{ text      }}
+selection_background {{ selection }}
+
+cursor            {{ border }}
+cursor_text_color {{ text   }}
+
+url_color {{ blue }}
+
+active_tab_foreground   {{ text                }}
+active_tab_background   {{ background.tertiary }}
+inactive_tab_foreground {{ unimportant         }}
+inactive_tab_background {{ background.primary  }}
+
+# "Black" through "White".
+color0  {{ background.primary }}
+color8  {{ disabled           }}
+color7  {{ unimportant        }}
+color15 {{ text               }}
+
+# Red.
+color1  {{ red    }}
+color9  {{ red    }}
+
+# Green.
+color2  {{ green  }}
+color10 {{ green  }}
+
+# Yellow (or orange for dark yellow).
+color3  {{ orange }}
+color11 {{ yellow }}
+
+# Blue.
+color4  {{ blue   }}
+color12 {{ blue   }}
+
+# Purple.
+color5  {{ purple }}
+color13 {{ purple }}
+
+# Cyan.
+color6  {{ cyan   }}
+color14 {{ cyan   }}

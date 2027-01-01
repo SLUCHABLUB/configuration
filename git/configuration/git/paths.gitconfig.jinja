@@ -1,0 +1,9 @@
+{% set hooks = (ENV.XDG_DATA_HOME | default(ENV.HOME ~ "/.local/share", true)) ~ "/git-hooks" %}
+
+[hook "check-commit"]
+    event = pre-commit
+    command = {{ hooks }}/pre-commit
+
+[hook "reject-unfinished-commits"]
+    event = pre-push
+    command = {{ hooks }}/pre-push

@@ -1,0 +1,20 @@
+{% macro rrggbbaa(colour) %}{{ colour[1:] }}ff{% endmacro %}
+font=JetBrainsMono Nerd Font
+minimal-lines=yes
+launch-prefix=spawn
+
+[border]
+width=2
+radius=6
+
+[colors]
+background={{      rrggbbaa(background.tertiary) }}
+text={{            rrggbbaa(text)                }}
+prompt={{          rrggbbaa(unimportant)         }}
+placeholder={{     rrggbbaa(unimportant)         }}
+input={{           rrggbbaa(text)                }}
+match={{           rrggbbaa(purple)              }}
+selection={{       rrggbbaa(selection)           }}
+selection-text={{  rrggbbaa(text)                }}
+selection-match={{ rrggbbaa(purple)              }}
+border={{          rrggbbaa(purple)              }}

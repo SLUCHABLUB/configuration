@@ -1,0 +1,54 @@
+{% macro rrggbbaa(colour) %}{{ colour[1:] }}ff{% endmacro %}
+font=JetBrainsMono Nerd Font
+
+scaling=fill
+color={{ rrggbbaa(background.primary) }}
+
+effect-blur=20x10
+fade-in=0.2
+
+show-failed-attempts
+
+indicator-radius=60
+indicator-thickness=2
+indicator-idle-visible
+
+clock
+timestr=%H:%M
+datestr=%a %e %b
+
+line-uses-ring
+separator-color=00000000
+
+inside-color={{ rrggbbaa(background.tertiary) }}
+ring-color={{   rrggbbaa(border)              }}
+text-color={{   rrggbbaa(text)                }}
+key-hl-color={{ rrggbbaa(purple)              }}
+bs-hl-color={{  rrggbbaa(red)                 }}
+
+# clear
+inside-clear-color={{ rrggbbaa(background.tertiary) }}
+ring-clear-color={{   rrggbbaa(border)              }}
+text-clear-color={{   rrggbbaa(text)                }}
+
+# verifying
+inside-ver-color={{ rrggbbaa(background.tertiary) }}
+ring-ver-color={{   rrggbbaa(purple)              }}
+text-ver-color={{   rrggbbaa(text)                }}
+
+# wrong
+inside-wrong-color={{ rrggbbaa(background.tertiary) }}
+ring-wrong-color={{   rrggbbaa(red)                 }}
+text-wrong-color={{   rrggbbaa(text)                }}
+
+# caps lock
+inside-caps-lock-color={{ rrggbbaa(background.tertiary) }}
+ring-caps-lock-color={{   rrggbbaa(yellow)              }}
+text-caps-lock-color={{   rrggbbaa(text)                }}
+caps-lock-bs-hl-color={{  rrggbbaa(red)                 }}
+caps-lock-key-hl-color={{ rrggbbaa(yellow)              }}
+
+# layout text box
+layout-bg-color={{     rrggbbaa(background.tertiary) }}
+layout-border-color={{ rrggbbaa(border)              }}
+layout-text-color={{   rrggbbaa(text)                }}

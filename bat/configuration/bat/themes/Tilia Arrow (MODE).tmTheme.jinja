@@ -1,0 +1,51 @@
+{% macro entry(key, colour) %}
+<key>{{ key }}</key>
+<string>{{ colour }}</string>
+{%- endmacro %}
+{% macro scope(selector, colour) %}
+<dict>
+    <key>scope</key>
+    <string>{{ selector }}</string>
+    <key>settings</key>
+    <dict>
+        {{ entry("foreground", colours[colour]) | indent(8) }}
+        {{ entry("background", associated[colour].primary) | indent(8) }}
+    </dict>
+</dict>
+{%- endmacro %}
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>name</key>
+    <string>Tilia Arrow ({{ mode }})</string>
+    <key>author</key>
+    <string>SLUCHABLUB</string>
+    <key>colorSpaceName</key>
+    <string>sRGB</string>
+    <key>settings</key>
+    <array>
+        <dict>
+            <key>settings</key>
+            <dict>
+                {{ entry("background", background.primary) | indent(16) }}
+                {{ entry("foreground", text) | indent(16) }}
+                {{ entry("caret", border) | indent(16) }}
+                {{ entry("lineHighlight", hover) | indent(16) }}
+                {{ entry("selection", selection) | indent(16) }}
+                {{ entry("gutter", background.secondary) | indent(16) }}
+                {{ entry("gutterForeground", unimportant) | indent(16) }}
+                {{ entry("invisibles", disabled) | indent(16) }}
+            </dict>
+        </dict>
+
+        {{ scope("punctuation, meta.brace, meta.delimiter, keyword.operator", "unimportant") | indent(8) }}
+        {{ scope("comment", "yellow") | indent(8) }}
+        {{ scope("string", "green") | indent(8) }}
+        {{ scope("constant.numeric, constant.language, constant.other, support.constant", "cyan") | indent(8) }}
+        {{ scope("entity.name.function, support.function, meta.function-call, variable.function, entity.name.macro, support.macro", "blue") | indent(8) }}
+        {{ scope("entity.name.type, entity.name.class, entity.name.struct, entity.name.enum, entity.name.union, entity.name.trait, entity.name.interface, entity.name.namespace, support.type, support.class", "purple") | indent(8) }}
+        {{ scope("keyword, storage.type, storage.modifier, constant.character.escape", "orange") | indent(8) }}
+    </array>
+</dict>
+</plist>

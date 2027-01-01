@@ -20,7 +20,7 @@
 #
 #   path                to /path
 #
-# Templates (*.esh), .gitignore files and package.toml are never deployed,
+# Templates (*.jinja), .gitignore files and package.toml are never deployed,
 # and neither are other files at the top of a user package, which are helpers for the templates.
 #
 # Usage: ./generate-dotter-configuration [user|system]   (default: user)
@@ -83,7 +83,7 @@ print_settings() {
 print_files() {
     printf '[%s.files]\n' "$package"
 
-    find "$package" -type f ! -name package.toml ! -name '*.esh' ! -name .gitignore |
+    find "$package" -type f ! -name package.toml ! -name '*.jinja' ! -name .gitignore |
         LC_ALL=C sort |
         while IFS= read -r file
         do

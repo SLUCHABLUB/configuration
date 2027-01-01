@@ -1,0 +1,16 @@
+{% macro segment(mode, colours) %}
+[mode={{ mode }}]
+background-color={{ colours.background.tertiary }}
+text-color={{       colours.text                 }}
+border-color={{     colours.border               }}
+
+[urgency=critical mode={{ mode }}]
+border-color={{ colours.red }}
+{%- endmacro %}
+font=JetBrains Mono NerdFont
+border-size=2
+border-radius=6
+
+{{ segment("light", light) }}
+
+{{ segment("dark", dark) }}

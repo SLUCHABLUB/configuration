@@ -1,0 +1,5 @@
+XDG_BIN_HOME={{ ENV.XDG_BIN_HOME | default(ENV.HOME ~ "/.local/bin", true) }}
+XDG_CACHE_HOME={{ ENV.XDG_CACHE_HOME | default(ENV.HOME ~ "/.cache", true) }}
+XDG_CONFIG_HOME={{ ENV.XDG_CONFIG_HOME | default(ENV.HOME ~ "/.config", true) }}
+XDG_DATA_HOME={{ ENV.XDG_DATA_HOME | default(ENV.HOME ~ "/.local/share", true) }}
+XDG_STATE_HOME={{ ENV.XDG_STATE_HOME | default(ENV.HOME ~ "/.local/state", true) }}

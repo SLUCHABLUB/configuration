@@ -1,0 +1,123 @@
+{# Prints a style with the colour as the foreground and its associated background as the background. #}
+{% macro style(colour) %}{ fg: "{{ colours[colour] }}", bg: "{{ associated[colour].primary }}" }{% endmacro %}
+{# Prints a style with only a foreground. #}
+{% macro foreground_only(colour) %}{ fg: "{{ colours[colour] }}" }{% endmacro %}
+{# Prints a style with only a background. #}
+{% macro background_only(colour) %}{ bg: "{{ colours[colour] }}" }{% endmacro %}
+{# Prints a colour in the form used by LS_COLORS. #}
+{% macro ls_colour(colour) %}38;2;{{ colours[colour][1:3] | int(base=16) }};{{ colours[colour][3:5] | int(base=16) }};{{ colours[colour][5:7] | int(base=16) }}{% endmacro %}
+# Tilia ({{ mode }}) theme for nushell.
+{
+    color_config: {
+        # Syntax highlighting.
+        shape_string: {{ style("green") }}
+        shape_string_interpolation: {{ style("green") }}
+        shape_raw_string: {{ style("green") }}
+        shape_globpattern: {{ style("green") }}
+        shape_glob_interpolation: {{ style("green") }}
+        shape_match_pattern: {{ style("green") }}
+        shape_bool: {{ style("cyan") }}
+        shape_int: {{ style("cyan") }}
+        shape_float: {{ style("cyan") }}
+        shape_range: {{ style("cyan") }}
+        shape_binary: {{ style("cyan") }}
+        shape_datetime: {{ style("cyan") }}
+        shape_nothing: {{ style("cyan") }}
+        shape_literal: {{ style("cyan") }}
+        shape_keyword: {{ style("orange") }}
+        shape_internalcall: {{ style("blue") }}
+        shape_external: {{ style("blue") }}
+        shape_external_resolved: {{ style("blue") }}
+        shape_signature: {{ style("purple") }}
+        shape_flag: {{ style("purple") }}
+        shape_directory: {{ style("purple") }}
+        shape_garbage: {{ style("red") }}
+        shape_record: {{ foreground_only("unimportant") }}
+        shape_list: {{ foreground_only("unimportant") }}
+        shape_table: {{ foreground_only("unimportant") }}
+        shape_block: {{ foreground_only("unimportant") }}
+        shape_closure: {{ foreground_only("unimportant") }}
+        shape_operator: {{ foreground_only("unimportant") }}
+        shape_pipe: {{ foreground_only("unimportant") }}
+        shape_redirection: {{ foreground_only("unimportant") }}
+        shape_matching_brackets: {{ background_only("selection") }}
+        shape_filepath: {{ foreground_only("text") }}
+        shape_externalarg: {{ foreground_only("text") }}
+        shape_variable: {{ foreground_only("text") }}
+        shape_vardecl: {{ foreground_only("text") }}
+        shape_custom: {{ foreground_only("text") }}
+
+        # Values.
+        bool: {{ style("cyan") }}
+        int: {{ style("cyan") }}
+        float: {{ style("cyan") }}
+        filesize: {{ style("cyan") }}
+        duration: {{ style("cyan") }}
+        datetime: {{ style("cyan") }}
+        range: {{ style("cyan") }}
+        semver: {{ style("cyan") }}
+        semver-range: {{ style("cyan") }}
+        string: {{ foreground_only("text") }}
+        glob: {{ foreground_only("text") }}
+        cell-path: {{ foreground_only("text") }}
+        binary: {{ foreground_only("text") }}
+        list: {{ foreground_only("text") }}
+        record: {{ foreground_only("text") }}
+        closure: {{ foreground_only("text") }}
+        block: {{ foreground_only("text") }}
+        custom: {{ foreground_only("text") }}
+        nothing: {{ foreground_only("unimportant") }}
+        empty: {{ foreground_only("unimportant") }}
+
+        # The bytes of binary values.
+        binary_printable: {{ foreground_only("text") }}
+        binary_whitespace: {{ foreground_only("unimportant") }}
+        binary_null_char: {{ foreground_only("disabled") }}
+        binary_ascii_other: {{ style("orange") }}
+        binary_non_ascii: {{ style("purple") }}
+
+        # Tables.
+        header: {fg: "{{ text }}", attr: bu}
+        separator: {{ foreground_only("border") }}
+        row_index: {{ foreground_only("unimportant") }}
+        leading_trailing_space_bg: {{ background_only("hover") }}
+
+        # The line editor.
+        hints: {{ foreground_only("disabled") }}
+        selection: {{ background_only("selection") }}
+        selection_cursor: {{ background_only("selection") }}
+        search_result: {{ style("yellow") }}
+
+        # The startup banner.
+        banner_foreground: {{ foreground_only("text") }}
+        banner_highlight1: {{ foreground_only("green") }}
+        banner_highlight2: {{ foreground_only("purple") }}
+    }
+
+    menu: {
+        text: {{ foreground_only("text") }}
+        selected_text: {{ background_only("selection") }}
+        description_text: {{ foreground_only("unimportant") }}
+        match_text: {{ foreground_only("purple") }}
+        selected_match_text: {fg: "{{ purple }}", bg: "{{ selection }}"}
+    }
+
+    explore: {
+        status: {
+            success: {{ style("green") }}
+            error: {{ style("red") }}
+        }
+        highlight: {{ style("yellow") }}
+        selected_cell: {{ background_only("selection") }}
+    }
+
+    ls_colours: [
+        "di={{ ls_colour("purple") }}" # Directory.
+        "ln={{ ls_colour("green") }}" # Symbolic link.
+        "or={{ ls_colour("red") }}" # Orphan, a symbolic link to a missing file.
+        "mi={{ ls_colour("red") }}" # Missing, the file an orphan points to.
+        "ex={{ ls_colour("blue") }}" # Executable.
+        "bd={{ ls_colour("orange") }}" # Block device.
+        "cd={{ ls_colour("orange") }}" # Character device.
+    ]
+}

@@ -1,0 +1,209 @@
+{
+    "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+    "name": "Tilia Arrow ({{ mode }})",
+    "author": "SLUCHABLUB",
+    "themes": [
+        {
+            "appearance": "{{ mode }}",
+            "name": "Tilia Arrow ({{ mode }})",
+            "style": {
+                "background": "{{ background.primary }}",
+                "border": "{{ border }}",
+                "border.disabled": "{{ border }}",
+                "border.focused": "{{ purple }}",
+                "border.selected": "{{ purple }}",
+                "border.transparent": "transparent",
+                "border.variant": "{{ border }}",
+                "conflict": "{{ red }}",
+                "conflict.background": "{{ associated.red.primary }}",
+                "conflict.border": "{{ border }}",
+                "created": "{{ green }}",
+                "created.background": "{{ associated.green.primary }}",
+                "created.border": "{{ border }}",
+                "deleted": "{{ red }}",
+                "deleted.background": "{{ associated.red.primary }}",
+                "deleted.border": "{{ border }}",
+                "drop_target.background": "{{ hover }}",
+                "editor.active_line.background": "{{ hover }}",
+                "editor.active_line_number": "{{ text }}",
+                "editor.active_wrap_guide": "{{ unimportant }}",
+                "editor.background": "{{ background.primary }}",
+                "editor.document_highlight.bracket_background": "{{ selection }}",
+                "editor.document_highlight.read_background": "{{ associated.green.primary }}",
+                "editor.document_highlight.write_background": "{{ associated.orange.primary }}",
+                "editor.foreground": "{{ text }}",
+                "editor.gutter.background": "{{ background.secondary }}",
+                "editor.highlighted_line.background": "{{ hover }}",
+                "editor.indent_guide": "{{ border }}",
+                "editor.indent_guide_active": "{{ border }}",
+                "editor.invisible": "{{ disabled }}",
+                "editor.line_number": "{{ unimportant }}",
+                // I'm unsure what this does.
+                "editor.subheader.background": null,
+                "editor.wrap_guide": "{{ disabled }}",
+                // These are background colours.
+                "element.active": "{{ background.secondary }}",
+                "element.background": "{{ background.secondary }}",
+                "element.disabled": "{{ background.secondary }}",
+                "element.hover": "{{ hover }}",
+                "element.selected": "{{ selection }}",
+                "error": "{{ red }}",
+                "error.background": "{{ associated.red.primary }}",
+                "error.border": "{{ red }}",
+                "ghost_element.active": null,
+                "ghost_element.background": null,
+                "ghost_element.disabled": null,
+                "ghost_element.hover": "{{ hover }}",
+                "ghost_element.selected": "{{ selection }}",
+                "hidden": "{{ unimportant }}",
+                "hidden.background": null,
+                "hidden.border": null,
+                "hint": "{{ cyan }}",
+                "hint.background": "{{ associated.cyan.primary }}",
+                "hint.border": "{{ border }}",
+                "icon": "{{ text }}",
+                "icon.accent": "{{ purple }}",
+                "icon.disabled": "{{ disabled }}",
+                "icon.muted": "{{ unimportant }}",
+                "icon.placeholder": "{{ disabled }}",
+                "ignored": "{{ unimportant }}",
+                "ignored.background": null,
+                "ignored.border": null,
+                "info": "{{ cyan }}",
+                "info.background": "{{ associated.cyan.primary }}",
+                "info.border": "{{ border }}",
+                "modified": "{{ orange }}",
+                "modified.background": "{{ associated.orange.primary }}",
+                "modified.border": "{{ border }}",
+                // I'm unsure what this does.
+                "pane.focused_border": "{{ purple }}",
+                "pane_group.border": "{{ border }}",
+                "panel.background": "{{ background.tertiary }}",
+                "panel.focused_border": "{{ purple }}",
+                "panel.indent_guide": "{{ border }}",
+                "panel.indent_guide_active": "{{ border }}",
+                "panel.indent_guide_hover": "{{ border }}",
+                // I'm unsure what this does.
+                "predictive": "{{ blue }}",
+                "predictive.background": "{{ associated.blue.primary }}",
+                "predictive.border": "{{ border }}",
+                "renamed": "{{ orange }}",
+                "renamed.background": "{{ associated.orange.primary }}",
+                "renamed.border": "{{ border }}",
+                "scrollbar.thumb.background": "transparent",
+                "scrollbar.thumb.border": "{{ text }}",
+                "scrollbar.thumb.hover_background": "{{ hover }}",
+                "scrollbar.track.background": "{{ background.secondary }}",
+                "scrollbar.track.border": "{{ border }}",
+                // TODO: Use tinted.strong.yellow.primary, since solid yellow makes the text hard to read.
+                "search.match_background": "{{ yellow }}",
+                "success": "{{ green }}",
+                "success.background": "{{ associated.green.primary }}",
+                "success.border": "{{ border }}",
+                // TODO: Set elevated_surface.background to the tertiary background since it is used for popups.
+                "surface.background": "{{ background.secondary }}",
+                // TODO: tab
+                "tab_bar.background": "{{ background.primary }}",
+                // TODO: terminal
+                "text": "{{ text }}",
+                "text.accent": "{{ purple }}",
+                "text.disabled": "{{ disabled }}",
+                "text.muted": "{{ unimportant }}",
+                "text.placeholder": "{{ disabled }}",
+                "title_bar.background": "{{ background.secondary }}",
+                "title_bar.inactive_background": "{{ background.secondary }}",
+                "toolbar.background": "{{ background.secondary }}",
+                "unreachable": "{{ disabled }}",
+                "unreachable.background": "{{ background.primary }}",
+                "unreachable.border": "{{ border }}",
+                "warning": "{{ yellow }}",
+                "warning.background": "{{ associated.yellow.primary }}",
+                "warning.border": "{{ border }}",
+                "players": [
+                    {
+                        "background": "{{ background.primary }}",
+                        "cursor": "{{ border }}",
+                        "selection": "{{ selection }}"
+                    }
+                ],
+                "syntax": {
+                    // TODO: attribute
+                    "boolean": {
+                        "color": "{{ cyan }}",
+                        "background_color": "{{ associated.orange.primary }}"
+                    },
+                    // TODO: constant
+                    // TODO: constructor
+                    "comment": {
+                        "color": "{{ yellow }}",
+                        "background_color": "{{ associated.yellow.primary }}"
+                    },
+                    "comment.doc": {
+                        "color": "{{ unimportant }}"
+                    },
+                    // TODO: embedded
+                    "emphasis": {
+                        "font_style": "italic"
+                    },
+                    "emphasis.strong": {
+                        "font_weight": 700
+                    },
+                    // TODO: enum
+                    "function": {
+                        "color": "{{ blue }}",
+                        "background_color": "{{ associated.blue.primary }}"
+                    },
+                    // TODO: hint
+                    "keyword": {
+                        "color": "{{ orange }}",
+                        "background_color": "{{ associated.orange.primary }}"
+                    },
+                    // TODO: label
+                    // TODO: link text
+                    // TODO: link uri
+                    // TODO: namespace
+                    "number": {
+                        "color": "{{ cyan }}",
+                        "background_color": "{{ associated.cyan.primary }}"
+                    },
+                    "operator": {
+                        "color": "{{ unimportant }}"
+                    },
+                    // TODO: predictive
+                    "preproc": {
+                        "color": "{{ blue }}",
+                        "background_color": "{{ associated.cyan.primary }}"
+                    },
+                    // TODO: primary
+                    // TODO: property
+                    "punctuation": {
+                        "color": "{{ unimportant }}"
+                    },
+                    // TODO: punctuation.special?
+                    // TODO: selector
+                    // TODO: selector.pseudo
+                    "string": {
+                        "color": "{{ green }}",
+                        "background_color": "{{ associated.green.primary }}"
+                    },
+                    "string.escape": {
+                        "color": "{{ orange }}",
+                        "background_color": "{{ associated.orange.primary }}"
+                    },
+                    // TODO: string.regex
+                    // TODO: string.special
+                    // TODO: string.special.symbol
+                    // TODO: tag
+                    // TODO: title
+                    "type": {
+                        "color": "{{ purple }}",
+                        "background_color": "{{ associated.purple.primary }}"
+                    },
+                    "variable": {}
+                    // TODO: variable.special
+                    // TODO: variant
+                }
+            }
+        }
+    ]
+}

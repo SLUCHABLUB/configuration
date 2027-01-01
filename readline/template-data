@@ -1,0 +1,38 @@
+#!/bin/sh
+
+# Prints the keys that readline binds by default, other than those that are kept, as TOML for inputrc.jinja.
+# Keys are written as readline writes them, in double quotes, such as "\C-m".
+
+kept_keys='"\C-m"
+"\C-i"
+"\C-?"
+"\e[A"
+"\e[B"
+"\e[C"
+"\e[D"
+"\eOA"
+"\eOB"
+"\eOC"
+"\eOD"
+"\e[200~"'
+# Above are enter, tab and backspace, the arrows in both of the forms that terminals send, and pasting.
+
+# An empty INPUTRC makes bash list readline's defaults rather than the bindings of this configuration.
+# The rest of the environment is kept, since readline also binds the keys that the terminal in TERM has.
+# Bash warns that line editing is off, since it is not interactive, but bind lists the bindings anyway.
+# Keys are sorted in the C locale, so that the order does not depend on the locale.
+default_keys=$(
+    INPUTRC=/dev/null bash --norc --noprofile -c 'bind -p' 2>/dev/null |
+        grep '^"' |
+        grep -v ': self-insert$' |
+        sed 's/: [a-z-]*$//' |
+        grep -vxF "$kept_keys" |
+        LC_ALL=C sort -u
+)
+
+# A literal string needs no escaping, and readline lists no default key with three single quotes in it.
+cat <<END
+default_keys = '''
+$default_keys
+'''
+END

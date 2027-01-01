@@ -4,27 +4,9 @@ set bind-tty-special-chars off
 
 # Every default binding is removed first, and the key binding specification is bound below.
 # Binding a key to an empty macro is the only way to unbind it in this file.
-<%
-INPUTRC=/dev/null bash --norc --noprofile -c 'bind -p' 2>/dev/null |
-    grep '^"' |
-    grep --invert-match ': self-insert$' |
-    while IFS= read -r binding
-    do
-        key="${binding%: *}"
-
-        case "$key" in
-        # Enter, tab and backspace.
-        '"\C-m"' | '"\C-i"' | '"\C-?"') ;;
-        # The arrows, in both of the forms that terminals send.
-        '"\e[A"' | '"\e[B"' | '"\e[C"' | '"\e[D"') ;;
-        '"\eOA"' | '"\eOB"' | '"\eOC"' | '"\eOD"') ;;
-        # Pasting.
-        '"\e[200~"') ;;
-        *) printf '%s: ""\n' "$key" ;;
-        esac
-    done |
-    LC_ALL=C sort -u
--%>
+{% for key in default_keys | lines %}
+{{ key }}: ""
+{% endfor %}
 
 # Shift + Arrows
 # Nothing: readline has no selection.
