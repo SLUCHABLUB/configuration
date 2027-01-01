@@ -158,7 +158,6 @@ blocked on the big theme refactor:
 ### Potential Additions
 
 - `/etc/skel`
-- `/etc/systemd/system/<unit>.d` overrides
 - a login manager
 - modprobe config
 - quickshell
