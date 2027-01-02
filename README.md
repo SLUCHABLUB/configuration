@@ -116,6 +116,7 @@ sudo dotter deploy
 - figure out what to do with nicotine
 - auto unlock once with disc encryption
 - document sync
+- paru chroot
 
 - unit conversion
 - unicode explorer
