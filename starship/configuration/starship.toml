@@ -93,7 +93,7 @@ symbol = ''
 [os]
 disabled = false
 [os.symbols]
-Arch = "" # Arch is main for now.
+Artix = ""
 
 [status]
 format = '[\[](fg:white)[$status]($style)[\]](fg:white) '
