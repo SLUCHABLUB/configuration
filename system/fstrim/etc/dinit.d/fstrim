@@ -1,0 +1,8 @@
+type = process
+command = /usr/local/lib/dinit/fstrim
+smooth-recovery = true
+log-type = buffer
+depends-on: local.target
+
+# Must be longer that the snooze slack.
+restart-delay = 120

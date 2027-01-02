@@ -106,7 +106,6 @@ sudo dotter deploy
 - reaper
 - steam?
 - yetris?
-- fstrim (weekly SSD trimming)
 - caligua
 - share clipboard on tailnet
 - prepare message git hook 'Initial commit' on first commit

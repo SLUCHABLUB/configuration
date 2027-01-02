@@ -1,0 +1,10 @@
+#!/bin/sh
+
+set -e
+
+timestamp=/var/lib/fstrim.timestamp
+
+snooze -v -T 7d -t "$timestamp" -H '*'
+
+fstrim --fstab --quiet-unsupported
+touch "$timestamp"

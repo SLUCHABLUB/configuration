@@ -47,7 +47,8 @@ if [ -n "$root_mapping" ]; then
         exit 1
     fi
 
-    GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX cryptdevice=UUID=$encrypted_uuid:$root_mapping"
+    # Discards let the SSD be trimmed.
+    GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX cryptdevice=UUID=$encrypted_uuid:$root_mapping:allow-discards"
 fi
 
 # Preload partition table formats to ensure they're loaded.
