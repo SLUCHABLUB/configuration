@@ -1,8 +1,4 @@
-// Starts the services that need a compositor, such as darkman, which then applies the theme.
-// The commands share a string since niri does not wait for one startup command before it runs the next.
-//
-// TODO: This is temporary. Artix builds niri without its `dinit` feature, which would make niri run `dinitctl setenv`
-// itself. Once the package enables it, remove this and let the boot service start the graphical service.
+// TODO: Remove the first line when the niri package on Artix is fixed.
 spawn-sh-at-startup "
     dinitctl setenv WAYLAND_DISPLAY NIRI_SOCKET XDG_CURRENT_DESKTOP XDG_SESSION_TYPE &&
     dinitctl start graphical
