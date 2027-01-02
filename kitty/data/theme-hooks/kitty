@@ -6,4 +6,6 @@ config="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 ln -sfn "$config/kitty/themes/$mode.conf" "$config/kitty/themes.conf"
 
+# This hook is also called kitty, so it has to ignore the signal itself.
+trap '' USR1
 killall --quiet --signal USR1 kitty || true
