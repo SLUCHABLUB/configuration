@@ -118,6 +118,9 @@ sudo dotter deploy
 - document sync
 - paru chroot
 - DNS/TLS
+- plymouth
+
+### New Software
 
 - unit conversion
 - unicode explorer
@@ -125,6 +128,7 @@ sudo dotter deploy
 - posix spec
 - regex explorer
 - typst repl
+- emoji picker
 
 ### Theme
 
@@ -153,6 +157,7 @@ blocked on the big theme refactor:
 
 ### Key-Bindings
 
+- browser
 - bash line editor?
 - kitty: `ctrl+c` copies the entire prompt if nothing is selected (probably needs shell integration or readline)
 - moor (or other page) key-binds
