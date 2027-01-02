@@ -117,6 +117,7 @@ sudo dotter deploy
 - auto unlock once with disc encryption
 - document sync
 - paru chroot
+- DNS/TLS
 
 - unit conversion
 - unicode explorer
