@@ -1,2 +1,4 @@
+# Arch's repositories need artix-archlinux-support, which also provides the systemd that their packages depend on.
+
 [variables.commands]
 pacman = ["pacman"]

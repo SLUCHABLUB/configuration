@@ -456,6 +456,7 @@ extra_words = [
 paths = ["system/pacman/**"]
 extra_words = [
     "alpm",
+    "archlinux",
     "multilib",
 ]
 
